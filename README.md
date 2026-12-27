@@ -12,12 +12,12 @@ Initial live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1); advisor
 
 ## Summary
 
-| Advisory | Severity | Live state | Submitted | Published | Patched versions | Package / vulnerable range | File |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [GHSA-hgp8-hvrg-f3vj](advisories/GHSA-hgp8-hvrg-f3vj.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-hgp8-hvrg-f3vj)) | medium | `triage` | 2026-12-24 21:33:50 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-hgp8-hvrg-f3vj.md](advisories/GHSA-hgp8-hvrg-f3vj.md) |
-| [GHSA-f7g8-7mq5-3hq4](advisories/GHSA-f7g8-7mq5-3hq4.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-f7g8-7mq5-3hq4)) | medium | `triage` | 2026-12-25 13:15:12 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-f7g8-7mq5-3hq4.md](advisories/GHSA-f7g8-7mq5-3hq4.md) |
-| [GHSA-gfj4-jqfp-c899](advisories/GHSA-gfj4-jqfp-c899.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-gfj4-jqfp-c899)) | high | `triage` | 2026-12-25 15:37:05 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-gfj4-jqfp-c899.md](advisories/GHSA-gfj4-jqfp-c899.md) |
-| [GHSA-c8wc-jm6v-x83p](advisories/GHSA-c8wc-jm6v-x83p.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-c8wc-jm6v-x83p)) | high | `triage` | 2026-12-25 16:09:23 Brussels (UTC+1) | — | — (null) | `kaspa-txscript` / `v2.3.0-tn14.1 (origin/tn14, origin/pq)` | [advisories/GHSA-c8wc-jm6v-x83p.md](advisories/GHSA-c8wc-jm6v-x83p.md) |
+| Advisory | Severity | Live state | Feedback | Submitted | Published | Patched versions | Package / vulnerable range | File |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [GHSA-hgp8-hvrg-f3vj](advisories/GHSA-hgp8-hvrg-f3vj.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-hgp8-hvrg-f3vj)) | medium | `triage` | None (0 replies) | 2026-12-24 21:33:50 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-hgp8-hvrg-f3vj.md](advisories/GHSA-hgp8-hvrg-f3vj.md) |
+| [GHSA-f7g8-7mq5-3hq4](advisories/GHSA-f7g8-7mq5-3hq4.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-f7g8-7mq5-3hq4)) | medium | `triage` | None (0 replies) | 2026-12-25 13:15:12 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-f7g8-7mq5-3hq4.md](advisories/GHSA-f7g8-7mq5-3hq4.md) |
+| [GHSA-gfj4-jqfp-c899](advisories/GHSA-gfj4-jqfp-c899.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-gfj4-jqfp-c899)) | high | `triage` | None (0 replies) | 2026-12-25 15:37:05 Brussels (UTC+1) | — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-gfj4-jqfp-c899.md](advisories/GHSA-gfj4-jqfp-c899.md) |
+| [GHSA-c8wc-jm6v-x83p](advisories/GHSA-c8wc-jm6v-x83p.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-c8wc-jm6v-x83p)) | high | `triage` | None (0 replies) | 2026-12-25 16:09:23 Brussels (UTC+1) | — | — (null) | `kaspa-txscript` / `v2.3.0-tn14.1 (origin/tn14, origin/pq)` | [advisories/GHSA-c8wc-jm6v-x83p.md](advisories/GHSA-c8wc-jm6v-x83p.md) |
 
 | Advisory | Title |
 | --- | --- |
