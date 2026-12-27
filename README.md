@@ -19,6 +19,8 @@ Initial live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1); advisor
 | [GHSA-gfj4-jqfp-c899](advisories/GHSA-gfj4-jqfp-c899.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-gfj4-jqfp-c899)) | high | `triage` | 2026-12-25 15:37:05 Brussels (UTC+1) | None (0 replies) / — | — (null) | `kaspa-mining` / `<= 2.3.0` | [advisories/GHSA-gfj4-jqfp-c899.md](advisories/GHSA-gfj4-jqfp-c899.md) |
 | [GHSA-c8wc-jm6v-x83p](advisories/GHSA-c8wc-jm6v-x83p.md) ([GitHub](https://github.com/kaspanet/rusty-kaspa/security/advisories/GHSA-c8wc-jm6v-x83p)) | high | `triage` | 2026-12-25 16:09:23 Brussels (UTC+1) | None (0 replies) / — | — (null) | `kaspa-txscript` / `v2.3.0-tn14.1 (origin/tn14, origin/pq)` | [advisories/GHSA-c8wc-jm6v-x83p.md](advisories/GHSA-c8wc-jm6v-x83p.md) |
 
+> **Column maintenance rule:** The `Feedback / Published` column starts as `None (0 replies) / —` for every advisory. If any upstream feedback or response arrives, update the Feedback side with the reply count and detail; when an advisory is published upstream, replace the em dash with `Published` plus the exact publish date.
+
 | Advisory | Title |
 | --- | --- |
 | GHSA-hgp8-hvrg-f3vj | P2P-triggerable kaspad panic on mempool byte-cap eviction due to orphan_pool/transaction_pool dual membership (validate_and_insert_transaction.rs:123) |
