@@ -1,0 +1,119 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:141:1
+    |
+141 | kaspa-wallet = { version = "2.3.0", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:142:1
+    |
+142 | kaspa-wallet-cli-wasm = { version = "2.3.0", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wasm = { version = "2.3.0", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wrpc-example-subscriber = { version = "2.3.0", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:150:1
+    |
+150 | kaspa-wrpc-proxy = { version = "2.3.0", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:262:1
+    |
+262 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:327:1
+    |
+327 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/build/kaspa-mining/ecbaf642633235fe/out/kaspa_mining-ecbaf642633235fe)
+
+running 57 tests
+test feerate::tests::test_feerate_estimations ... ok
+test manager::tests::feerate_stats_empty_test ... ok
+test feerate::tests::test_zero_values ... ok
+test feerate::tests::test_min_feerate_estimations ... ok
+test manager::tests::feerate_stats_inconsistent_test ... ok
+test manager::tests::feerate_stats_test ... ok
+test manager_tests::tests::test_double_spend_with_block ... ok
+test manager_tests::tests::test_handle_new_block_transactions ... ok
+test manager_tests::tests::test_evict_child_relayed_twice_around_parent_mining ... ok
+test manager_tests::tests::test_high_priority_transactions ... ok
+test manager_tests::tests::test_insert_double_transactions_to_mempool ... ok
+test manager_tests::tests::test_evict ... ok
+test manager_tests::tests::test_double_spend_in_mempool ... ok
+test manager_tests::tests::test_reject_coinbase_transaction ... ok
+test manager_tests::tests::test_remove_mined_child_relayed_twice_around_parent_mining ... ok
+test manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic ... ok
+test manager_tests::tests::test_replace_by_fee_child_relayed_twice_around_parent_mining ... ok
+test manager_tests::tests::test_simulated_error_in_consensus ... ok
+test mempool::check_transaction_limits::tests::test_validate_transaction_limits_in_context ... ok
+test mempool::check_transaction_limits::tests::test_validate_transaction_limits_in_isolation ... ok
+test mempool::check_transaction_standard::tests::test_calc_min_required_tx_relay_fee ... ok
+test mempool::check_transaction_standard::tests::test_check_transaction_standard_in_context ... ok
+test mempool::check_transaction_standard::tests::test_check_transaction_standard_in_isolation ... ok
+test manager_tests::tests::test_orphan_transactions ... ok
+test mempool::model::frontier::search_tree::tests::test_clone_is_independent_after_mutation ... ok
+test manager_tests::tests::test_validate_and_insert_transaction ... ok
+test mempool::model::frontier::search_tree::tests::test_remove_by_query_removes_searched_key ... ok
+test mempool::model::frontier::selectors::tests::test_mutating_tree_selector_continues_from_remaining_tree_after_reject ... ok
+test mempool::model::frontier::selectors::tests::test_mutating_tree_selector_drops_mass_deferred_that_still_do_not_fit ... ok
+test mempool::model::frontier::selectors::tests::test_mutating_tree_selector_restores_mass_deferred_after_reject ... ok
+test mempool::model::frontier::selectors::tests::test_mutating_tree_selector_selects_small_tx_below_target_gap ... ok
+test mempool::model::frontier::selectors::tests::test_mutating_tree_selector_stops_after_null_attempts ... ok
+test mempool::model::frontier::selectors::tests::test_sequence_selector_respects_gas_limit_and_releases_on_reject ... ok
+test mempool::model::frontier::selectors::tests::test_take_all_selector_respects_gas_limit ... ok
+test manager_tests::tests::test_revalidate_high_priority_transactions ... ok
+test manager_tests::tests::test_replace_by_fee_in_mempool ... ok
+test manager_tests::tests::test_modify_block_template ... ok
+test manager_tests::tests::test_realtime_feerate_estimations_respect_minimum_standard_feerate ... ok
+test mempool::model::frontier::tests::test_feerate_estimator_with_less_than_block_capacity ... ok
+test mempool::model::frontier::tests::test_highly_irregular_sampling ... ok
+test mempool::model::frontier::tests::test_maximum_mempool_mass_fits_u64_with_large_margin ... ok
+test mempool::model::frontier::search_tree::tests::test_clone_preserves_order_and_weight_queries ... ok
+test mempool::model::frontier::tests::test_sample_inplace_respects_lane_limit_after_freeze ... ok
+test mempool::model::frontier::tests::test_feerate_estimator_buckets_never_drop_below_minimum_standard_feerate ... ok
+test mempool::model::utxo_set::tests::test_removing_a_spender_keeps_another_spender_of_the_same_outpoint ... ok
+test mempool::model::frontier::tests::test_feerate_estimator ... ok
+test model::topological_index::tests::test_check_topological_order ... ok
+test model::topological_index::tests::test_topological_index ... ok
+test template_limits_tests::template_limits_reject_compute_tx_before_consensus_validation ... ok
+test template_limits_tests::template_limits_reject_storage_tx_after_consensus_validation ... ok
+test template_limits_tests::template_limits_reject_gas_even_when_non_standard_transactions_are_allowed ... ok
+test mempool::model::frontier::tests::test_mempool_sampling_small ... ok
+test mempool::model::frontier::tests::test_total_mass_tracking ... ok
+test mempool::model::frontier::tests::test_feerate_estimator_with_low_mass_outliers ... ok
+test mempool::model::frontier::search_tree::tests::test_tree_rev_iter ... ok
+test mempool::model::frontier::search_tree::tests::test_feerate_weight_queries ... ok
+test mempool::model::frontier::tests::test_constant_feerate_estimator ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+
+real	0m1.278s
+user	0m1.714s
+sys	0m0.141s

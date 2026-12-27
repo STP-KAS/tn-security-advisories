@@ -1,0 +1,267 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wallet = { version = "2.3.0-tn14.1", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:148:1
+    |
+148 | kaspa-wallet-cli-wasm = { version = "2.3.0-tn14.1", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wasm = { version = "2.3.0-tn14.1", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:159:1
+    |
+159 | kaspa-wrpc-example-subscriber = { version = "2.3.0-tn14.1", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:156:1
+    |
+156 | kaspa-wrpc-proxy = { version = "2.3.0-tn14.1", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:270:1
+    |
+270 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:338:1
+    |
+338 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crypto/field-tower/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+   |
+warning: `kaspa-field-tower` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.23s
+     Running unittests src/lib.rs (target/release/build/kaspa-txscript/2178d2aa6bfef6a8/out/kaspa_txscript-2178d2aa6bfef6a8)
+
+running 179 tests
+test covenants::tests::test_authorizing_input_out_of_bounds ... ok
+test covenants::tests::test_genesis_invalid_covenant_id ... ok
+test covenants::tests::test_continuation_with_genesis ... ok
+test covenants::tests::test_genesis_multiple_outputs ... ok
+test covenants::tests::test_genesis_multiple_inputs ... ok
+test covenants::tests::test_no_covenant_outputs ... ok
+test covenants::tests::test_genesis_single_input_multiple_covenant_groups ... ok
+test covenants::tests::test_genesis_single_output ... ok
+test field::pricing::field_opcode_pricing ... ignored, timing benchmark; run in release mode with --ignored --nocapture --test-threads=1
+test data_stack::tests::test_serialize ... ok
+test field::pricing::tower_multiplication_pricing ... ignored, timing benchmark; run in release mode with --ignored --nocapture --test-threads=1
+test data_stack::tests::truthiness_is_cached_lazily ... ok
+test field::tests::bn254_backend_speed ... ignored, benchmark: cargo test --release -p kaspa-txscript --lib bn254_backend_speed -- --ignored --nocapture
+test data_stack::tests::test_deserialize ... ok
+test field::tests::definition_prices_use_encoded_lengths_even_for_invalid_moduli ... ok
+test field::tests::goldilocks_extension_matches_winterfell_formula ... ok
+test field::tests::matches_risc0_baby_bear_extension ... ok
+test field::tests::matches_arkworks_bn254_towers ... ok
+test field::tests::matches_stwo_field_arithmetic ... ok
+test field::tests::mixed_scalar_mul_rejects_invalid_operands ... ok
+test field::tests::quadratic_mul_handles_sparse_reduction_terms ... ok
+test field::tests::prices_follow_the_size_of_the_modulus ... ok
+test field::tests::mixed_scalar_mul_matches_padded_operands ... ok
+test field::tests::rejects_an_unsupported_modulus ... ok
+test field::tests::widths_follow_the_tower ... ok
+test opcodes::test::introspection::auth_output_idx ... ok
+test opcodes::test::introspection::cov_output_count ... ok
+test opcodes::test::introspection::covenant_id_opcodes ... ok
+test opcodes::test::introspection::error_paths_for_indices_and_sizes ... ok
+test opcodes::test::introspection::input_input_output_introspection ... ok
+test opcodes::test::introspection::test_op_tx_input_daa_score_in_script ... ok
+test opcodes::test::introspection::test_op_tx_input_daa_score ... ok
+test opcodes::test::introspection::tx_level_introspection ... ok
+test opcodes::test::kip10::test_counts ... ok
+test opcodes::test::kip10::test_input_index ... ok
+test opcodes::test::kip10::test_input_amount ... ok
+test opcodes::test::kip10::test_input_spk_basic ... ok
+test opcodes::test::kip10::test_input_spk_different ... ok
+test opcodes::test::kip10::test_input_spk_same ... ok
+test opcodes::test::kip10::test_op_input_output_count ... ok
+test opcodes::test::kip10::test_output_amount ... ok
+test opcodes::test::kip10::test_output_spk ... ok
+test opcodes::test::opcat_discards_cached_truthiness ... ok
+test opcodes::test::kip10::test_unary_introspection_ops ... ok
+test opcodes::test::spk_substring_matches_encoded_spk ... ok
+test opcodes::test::test_binary_num_ops ... ok
+test opcodes::test::test_logical_ops ... ok
+test opcodes::test::test_op2drop ... ok
+test opcodes::test::test_op2dup ... ok
+test opcodes::test::test_op2over ... ok
+test opcodes::test::test_op2rot ... ok
+test opcodes::test::test_op2swap ... ok
+test opcodes::test::test_op3dup ... ok
+test opcodes::test::test_opblake2b ... ok
+test opcodes::test::test_opchecklocktimeverify ... ok
+test opcodes::test::test_opchecksequencerify ... ok
+test opcodes::test::test_opcode_disabled ... ok
+test opcodes::test::test_opcode_invalid ... ok
+test opcodes::test::test_opcode_reserved ... ok
+test opcodes::test::test_opcode_to_string_with_data ... ok
+test opcodes::test::test_opcode_to_string_without_data ... ok
+test opcodes::test::test_opdepth ... ok
+test opcodes::test::test_opdrop ... ok
+test opcodes::test::test_opdup ... ok
+test opcodes::test::test_opequalverify ... ok
+test opcodes::test::test_opifdup ... ok
+test opcodes::test::test_opnop ... ok
+test opcodes::test::test_opnip ... ok
+test opcodes::test::test_opover ... ok
+test opcodes::test::test_oppick ... ok
+test opcodes::test::test_opreturn ... ok
+test opcodes::test::test_oprot ... ok
+test opcodes::test::test_oproll ... ok
+test opcodes::test::test_opsha256 ... ok
+test opcodes::test::test_opsize ... ok
+test opcodes::test::test_opswap ... ok
+test opcodes::test::test_optuck ... ok
+test opcodes::test::test_opverify ... ok
+test opcodes::test::test_opwithin ... ok
+test opcodes::test::test_push_data ... ok
+test opcodes::test::test_push_num ... ok
+test opcodes::test::test_script_builder_roundtrip_to_joined_opcode_string ... ok
+test runtime_resource_meter::tests::meter_bounds_do_not_panic ... ok
+test opcodes::test::test_uniary_num_ops ... ok
+test runtime_resource_meter::tests::script_units_meter_charges_only_newly_pushed_bytes ... ok
+test runtime_resource_meter::tests::script_units_meter_charges_sigops_in_script_units ... ok
+test runtime_resource_meter::tests::script_units_meter_rejects_u64_max_charge_without_panicking ... ok
+test runtime_resource_meter::tests::script_units_meter_saturates_exceeded_used_units ... ok
+test script_builder::tests::test_add_data_with_push_opcode ... ok
+test script_builder::tests::test_add_data_with_push_opcode_validates_explicit_size ... ok
+test script_builder::tests::test_add_data_validates_zero_byte_canonical_size ... ok
+test script_builder::tests::test_add_data ... ok
+test script_builder::tests::test_add_op ... ok
+test script_builder::tests::test_add_i64 ... ok
+test script_builder::tests::test_explicit_push_encoded_size_matches_canonical_on_boundaries ... ok
+test script_builder::tests::test_u64 ... ok
+test script_class::tests::test_script_class_from_script ... ok
+test standard::multisig::tests::test_empty_keys ... ok
+test script_builder::tests::test_exceed_max_script_size ... ok
+test standard::multisig::tests::test_multisig_1_2 ... ok
+test standard::multisig::tests::test_multisig_not_enough ... ok
+test standard::multisig::tests::test_multisig_2_2 ... ok
+test standard::multisig::tests::test_multisig_wrong_signer ... ok
+test standard::multisig::tests::test_too_many_required_sigs ... ok
+test standard::tests::test_extract_address_and_encode_script ... ok
+test tests::test_check_error_condition ... ok
+test tests::test_check_nestedif ... ok
+test tests::test_check_opelse ... ok
+test tests::test_check_opif ... ok
+test tests::test_check_opnotif ... ok
+test tests::test_check_pub_key_encode ... ok
+test tests::test_checksig_and_checksigfromstack_match_for_ecdsa ... ok
+test tests::test_checksig_and_checksigfromstack_match_for_schnorr ... ok
+test tests::test_hash_opcodes_charge_hashed_data_bytes ... ok
+test tests::test_invalid_ecdsa_signature_cache_stays_invalid ... ok
+test tests::test_is_unspendable ... ok
+test tests::test_literal_data_pushes_do_not_consume_script_units ... ok
+test tests::test_literal_number_pushes_do_not_consume_script_units ... ok
+test tests::test_invalid_schnorr_signature_cache_stays_invalid ... ok
+test tests::test_opcode_execution_log_buffer_trace_output ... ok
+test tests::test_non_standard_utxo_script_pub_key_size_counts_toward_used_script_units ... ok
+test tests::test_p2sh_sig_scanner ... ok
+test tests::test_push_units_budget_enforced ... ok
+test tests::test_sighash_opcode_matches_checksig_for_each_flag ... FAILED
+test tests::test_sigop_budget_enforced_via_script_units ... ok
+test tests::test_sphincs_plus_charges_by_parameter_set_before_verification ... ok
+test tests::test_runtime_sig_op_count ... ok
+test field::tests::random_towers_obey_ring_laws ... ok
+test tests::test_standard_script_pub_key_sizes ... ok
+test tests::test_unknown_script_public_key_version_skips_final_stack_check ... ok
+test tests::test_used_script_units_can_drive_compute_budget_selection ... ok
+test tests::test_v1_sigop_budget_enforced_with_mass_per_sigop ... ok
+test tests::test_valid_ecdsa_signature_cache_stays_valid ... ok
+test tests::test_valid_schnorr_signature_cache_stays_valid ... ok
+test tests::test_wots_c_verification ... ok
+test tests::test_direct_push_above_element_limit_is_rejected ... ok
+test zk_precompiles::fields::tests::fr_accepts_exactly_32_bytes ... ok
+test zk_precompiles::fields::tests::fr_rejects_oversized_buffer ... ok
+test zk_precompiles::fields::tests::fr_rejects_undersized_buffer ... ok
+test zk_precompiles::groth16::tests::check_sizes ... ok
+test zk_precompiles::groth16::tests::check_vec_prefix ... ok
+test zk_precompiles::groth16::tests::custom_vk_deserialize_matches_ark ... ok
+test zk_precompiles::groth16::tests::verify_path_accepts_canonical_proof ... ok
+test zk_precompiles::groth16::tests::verify_path_rejects_oversized_fr_push ... ok
+test zk_precompiles::groth16::tests::verify_path_rejects_trailing_vk_bytes ... ok
+test zk_precompiles::groth16::tests::verify_path_rejects_trailing_proof_bytes ... ok
+test zk_precompiles::groth16::tests::verify_zk_rejects_arity_mismatch_before_meter_charge ... ok
+test zk_precompiles::groth16::tests::verify_zk_rejects_over_budget_vk_via_meter ... ok
+test zk_precompiles::risc0::rcpt::tests::succinct_receipt_verifier_parameters_is_stable ... ok
+test zk_precompiles::tags::tests::groth16_cost_block_capacity_matches_hardcoded_value ... ok
+test zk_precompiles::tags::tests::max_cost_matches_hardcoded_value ... ok
+test zk_precompiles::tags::tests::r0_succinct_cost_block_capacity_matches_hardcoded_value ... ok
+test zk_precompiles::tests::fast_zk_tests::test_r0_succinct_control_id_binding ... ok
+test zk_precompiles::tests::fast_zk_tests::test_groth16_fast ... ok
+test zk_precompiles::tests::fast_zk_tests::test_r0_succinct_not_field_elem ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_empty_gamma_abc_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_extra_public_input_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::test_r0_succinct_fast ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_missing_public_input_rejected ... ok
+test bitcoind_tests::test_pre_pq_bitcoind_tests ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_p2sh_binding_matrix ... ok
+test tests::test_sphincs_plus_requires_parameter_set_on_top_of_stack ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_invalid_control_id_digest_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_invalid_control_proof_digest_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_invalid_po2_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_invalid_seal_merkle_digest_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_long_control_proof_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_p2sh_vk_in_redeem_script_verifies ... ok
+test bitcoind_tests::test_pq_bitcoind_tests ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_short_seal_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_groth16_failure_matrix ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_truncated_proof_after_header_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_trailing_word_rejected ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_p2sh_split_stack_verifies ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_p2sh_binding_matrix ... ok
+test zk_precompiles::tests::fast_zk_tests::verify_r0_succinct_direct_failure_matrix ... ok
+test field::tests::every_size_agrees_with_the_biguint_reference ... ok
+test tests::test_sphincs_plus_spends_p2sh_using_sighash_opcode ... ok
+test bitcoind_tests::test_script_pub_keys_from_json_roundtrip_through_string_format ... ok
+
+failures:
+
+---- tests::test_sighash_opcode_matches_checksig_for_each_flag stdout ----
+
+thread 'tests::test_sighash_opcode_matches_checksig_for_each_flag' (2023402) panicked at crypto/txscript/src/lib.rs:2048:21:
+assertion `left == right` failed: SIG_HASH_ALL
+  left: Err(ExceededCommittedScriptUnits { used: 2400, limit: 33 })
+ right: Ok(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::test_sighash_opcode_matches_checksig_for_each_flag
+
+test result: FAILED. 175 passed; 1 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+error: test failed, to rerun pass `-p kaspa-txscript --lib`

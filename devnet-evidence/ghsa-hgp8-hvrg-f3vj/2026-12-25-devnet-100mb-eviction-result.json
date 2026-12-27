@@ -1,0 +1,52 @@
+{
+  "test": "live 100 MB (--ram-scale=0.1) P2P LowPriority byte-cap eviction, two-node local devnet",
+  "runner": "Grok Bot",
+  "network": "isolated local devnet, loopback only, --nodnsseed --disable-upnp",
+  "kaspad": "kaspad v2.3.0-3550f8d5 (commit 3550f8d5 fix(mining): only unindex outpoints a removed transaction owns)",
+  "node_a": {"pid": 1097359, "args": "--devnet --ram-scale=0.1 --listen=loopback:<port> --rpclisten=loopback:<port>", "started": "2026-12-25 08:20:38", "mempool_size_limit_bytes": 100000000, "maximum_transaction_count": 100000},
+  "node_b_feeder": {"pid": 1097610, "appdir": "/tmp/bytecap-devnet-test/relay", "args": "--devnet --ram-scale=1.0 --listen=loopback:<port> --rpclisten=loopback:<port> --connect=loopback:<port>", "started": "2026-12-25 08:20:47", "note": "already running when this check began; port <port>/16612, not 16621/16620"},
+  "large_txs": {"count": 2081, "est_bytes_each": 90394, "total_est_bytes": 188109914, "fee_range_sompi": [60000000, 476000000]},
+  "timeline_brussels": {
+    "flood_start_file": "2026-12-25 08:22:36",
+    "submitmany_to_node_b_start": "2026-12-25 08:22:38",
+    "submitmany_done": "2026-12-25 08:24:07 submitmany done ok 2081 err 0",
+    "first_eviction": "2026-12-25 08:23:26.152",
+    "last_flood_eviction": "2026-12-25 08:24:07.745",
+    "node_a_plateau_first_sample": "2026-12-25 08:23:30 mempool_txs 1104 mempool_est_bytes 99794976",
+    "post_eviction_mine5": "2026-12-25 08:25:39 to 08:25:44, daa 1291 -> 1296",
+    "fresh_tx_submitted_to_node_b": "2026-12-25 08:27:03 id <txid>",
+    "fresh_tx_accepted_in_block": "2026-12-25 08:33:14.486 Removed transaction (accepted) 667fcc38...",
+    "low_fee_parent_child_removed_together": "2026-12-25 08:32:15.136 Removed 2 transactions (making room): e4990a34... (parent), 56593bb0... (child)",
+    "node_b_shutdown": "2026-12-25 08:32:36",
+    "node_a_shutdown": "2026-12-25 08:46:32"
+  },
+  "node_a_status": {
+    "before_flood": "08:22:37 daa 1291 mempool_txs 0 orphans 0 mempool_est_bytes 0",
+    "peak_plateau": "mempool_txs 1104 orphans 0 mempool_est_bytes 99794976 (held from 08:23:30 through 08:25:37)",
+    "after_flood": "08:25:37 daa 1291 mempool_txs 1104 orphans 0 mempool_est_bytes 99794976",
+    "after_mine5": "08:25:48 daa 1296 mempool_txs 1098 orphans 0 mempool_est_bytes 99252612",
+    "end": "08:46:32 daa 2154 mempool_txs 0 orphans 0 mempool_est_bytes 0"
+  },
+  "node_b_status": {
+    "after_flood": "08:25:15 mempool_txs 2081 orphans 0 mempool_est_bytes 188109914",
+    "after_mine5": "08:25:50 mempool_txs 2071 orphans 0 mempool_est_bytes 187205974"
+  },
+  "flood_counts": {
+    "node_a_in_via_rpc": 0,
+    "node_a_in_via_p2p": 2077,
+    "node_b_in_via_rpc": 2081,
+    "making_room_removals_in_flood": 973,
+    "mempool_stats_evicted_sum": "61+240+228+228+216 = 973",
+    "node_a_survivors": "large.txs idx 973..2076 (1104 txs); idx 0..972 evicted; idx 2077..2080 reached Node A only at 08:25:40 after mining freed room"
+  },
+  "node_a_rss_peak_kb": 5183344,
+  "node_a_rss_peak_note": "VmHWM 5183344 kB at shutdown 08:46:32; peak includes later drain mining and repeated get_mempool_entries status polls",
+  "panic_fatal_error_count": {"node_a": 0, "node_b": 0},
+  "git": {
+    "head": "3550f8d5 fix(mining): only unindex outpoints a removed transaction owns",
+    "committed_vs_6da7e094": "2 files: mining/src/manager_tests.rs +17, mining/src/mempool/model/utxo_set.rs +34/-1",
+    "uncommitted": "mining/src/manager_tests.rs +1260 (audit tests, left untouched)",
+    "diag_logging_in_source_or_binary": false
+  },
+  "evidence_dir": "<local>/pr1150-bytecap-test/devnet-100mb-evidence/"
+}

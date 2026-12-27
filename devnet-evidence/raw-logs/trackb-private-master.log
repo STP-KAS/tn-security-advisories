@@ -1,0 +1,86 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:141:1
+    |
+141 | kaspa-wallet = { version = "2.3.0", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:142:1
+    |
+142 | kaspa-wallet-cli-wasm = { version = "2.3.0", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wasm = { version = "2.3.0", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wrpc-example-subscriber = { version = "2.3.0", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:150:1
+    |
+150 | kaspa-wrpc-proxy = { version = "2.3.0", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:262:1
+    |
+262 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:327:1
+    |
+327 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+warning: method `remove_redeemers_of` is never used
+   --> mining/src/mempool/model/orphan_pool.rs:233:19
+    |
+ 43 | impl OrphanPool {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn remove_redeemers_of(&mut self, transaction_id: &TransactionId) -> RuleResult<Vec<MempoolTransaction>> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kaspa-mining` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/build/kaspa-mining/ecbaf642633235fe/out/kaspa_mining-ecbaf642633235fe)
+
+running 3 tests
+test manager_tests::tests::tb_f2_ancestor_rbf_spends_replaced_descendant_output ... [tb f2 descendant] result=MempoolError(RejectImpossibleOutpoint) | after R: P pool=true | C pool=true | R pool=false
+ok
+test manager_tests::tests::tb_f2_self_rbf_spends_replaced_parent_output ... [tb f2 direct] P2P Allowed result=MempoolError(RejectImpossibleOutpoint) | after R: P pool=true | R pool=false
+ok
+test manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic ... After 2nd insert: res=Ok("Ok"), orphans=1, txs=1, est_size=514, limit=514
+
+thread 'manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic' (2012415) panicked at mining/src/mempool/validate_and_insert_transaction.rs:135:13:
+Transactions in mempool: 2, max: 1000000, mempool bytes size: 1028, max: 514
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p kaspa-mining --lib`

@@ -1,0 +1,76 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wallet = { version = "2.3.0-tn14.1", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:148:1
+    |
+148 | kaspa-wallet-cli-wasm = { version = "2.3.0-tn14.1", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wasm = { version = "2.3.0-tn14.1", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:159:1
+    |
+159 | kaspa-wrpc-example-subscriber = { version = "2.3.0-tn14.1", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:156:1
+    |
+156 | kaspa-wrpc-proxy = { version = "2.3.0-tn14.1", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:270:1
+    |
+270 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:338:1
+    |
+338 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crypto/field-tower/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+   |
+warning: `kaspa-field-tower` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.23s
+     Running tests/tb_opsighash_pricing.rs (target/release/build/kaspa-txscript/d44c2c874554a364/out/tb_opsighash_pricing-d44c2c874554a364)
+
+running 1 test
+[SCENARIO A - Single P2SH tx, 60k OpSigHash(SigHashSingle)] compute_mass=309995/500000, transient_mass=760700/1000000, used_script_units=5834340041, hashed_MB=615.0, single_thread_release_ms=644.15
+[SCENARIO B - Full 500k-gram block: 44 txs x 3,331 OpSigHash(SigHashAll)] tx_compute_mass=11297, block_compute_mass=497068/500000, used_script_units_per_tx=324879323, block_hashed_MB=1501.8, single_thread_release_ms=1507.35
+test opsighash_unpriced_quadratic_hashing_proof ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+

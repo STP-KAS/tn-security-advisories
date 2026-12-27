@@ -1,0 +1,55 @@
+   Compiling kaspa-utils v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/utils)
+   Compiling kaspa-hashes v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/hashes)
+   Compiling kaspa-smt v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/smt)
+   Compiling kaspa-addresses v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/addresses)
+   Compiling kaspa-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/core)
+   Compiling kaspa-wasm-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/wasm/core)
+   Compiling kaspa-math v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/math)
+   Compiling kaspa-merkle v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/merkle)
+   Compiling kaspa-txscript-errors v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/txscript/errors)
+   Compiling kaspa-database v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/database)
+   Compiling kaspa-muhash v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/muhash)
+   Compiling kaspa-seq-commit v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/seq-commit)
+   Compiling kaspa-consensus-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/core)
+   Compiling kaspa-txscript v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/crypto/txscript)
+   Compiling kaspa-mining-errors v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/mining/errors)
+   Compiling kaspa-smt-store v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/smt-store)
+   Compiling kaspa-notify v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/notify)
+   Compiling kaspa-consensus-client v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/client)
+   Compiling kaspa-consensus-notify v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/notify)
+   Compiling kaspa-consensusmanager v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/components/consensusmanager)
+   Compiling kaspa-pow v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus/pow)
+   Compiling kaspa-mining v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/mining)
+   Compiling kaspa-consensus v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-master-clean/consensus)
+   Compiling trackb-itest v0.1.0 (<local>/tn14-ongoing-study/track-b-local/itest)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.16s
+     Running tests/w21.rs (target/debug/build/trackb-itest/bdbc7d5149c3fe18/out/w21-bdbc7d5149c3fe18)
+
+running 3 tests
+test wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection ... [W2-1 PROOF] after M inserted (U0 already spent on-chain, zero RBF): o_in_tx_pool=true o_in_accepted=true
+
+thread 'wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection' (2015566) panicked at tests/w21.rs:189:5:
+VULNERABILITY CONFIRMED (W2-1): orphan O spending already-spent confirmed UTXO U0 was unorphaned into transaction_pool and broadcast!
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test wave2_f2_sequence_lock_unaccepted_daa_score_wraparound ... [W2-2 PROOF] pov_daa_score=1010 relative_lock=50 insert_result=Ok(1)
+
+thread 'wave2_f2_sequence_lock_unaccepted_daa_score_wraparound' (2015645) panicked at tests/w21.rs:243:5:
+BUG CONFIRMED (W2-2): child C with 50-block relative sequence lock on unconfirmed parent P bypassed mempool validation (c_id=<txid>)!
+FAILED
+test wave2_f3_feerate_stats_storage_mass_zero_infinity ... [W2-3 PROOF] expected_feerate=307.881773 (norm_mass=1624) | got min=inf median=inf max=inf
+
+thread 'wave2_f3_feerate_stats_storage_mass_zero_infinity' (2015727) panicked at tests/w21.rs:293:5:
+BUG CONFIRMED (W2-3): feerate_stats returned non-finite feerate (Infinity/NaN) because storage_mass == 0!
+FAILED
+
+failures:
+
+failures:
+    wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection
+    wave2_f2_sequence_lock_unaccepted_daa_score_wraparound
+    wave2_f3_feerate_stats_storage_mass_zero_infinity
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.46s
+
+error: test failed, to rerun pass `--test w21`

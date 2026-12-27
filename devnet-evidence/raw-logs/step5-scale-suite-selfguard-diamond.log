@@ -1,0 +1,19 @@
+   Compiling step5-scale-patched v0.1.0 (<local>/tn14-ongoing-study/track-b-local/step5-scale/harness-patched)
+warning: unused variable: `i`
+   --> tests/step5_scale_suite.rs:269:9
+    |
+269 |     for i in 0..n {
+    |         ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `step5-scale-patched` (test "step5_scale_suite") generated 1 warning (run `cargo fix --test "step5_scale_suite" -p step5-scale-patched` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.30s
+     Running tests/step5_scale_suite.rs (target/debug/build/step5-scale-patched/b89a7bd63b84ff57/out/step5_scale_suite-b89a7bd63b84ff57)
+
+running 1 test
+STEP5_RESULT:{"test":"scale_true_self_guard_and_diamond_orphan","b_in_orphans_before":10,"true_self_guard_preserved":10,"self_guard_total":10,"diamond_orphans_left":0,"single_call_diamond_before":4,"single_call_diamond_orphans_left":0}
+test scale_true_self_guard_and_diamond_orphan ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 5.02s
+

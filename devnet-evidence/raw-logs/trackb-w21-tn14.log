@@ -1,0 +1,4 @@
+[W2-1 PROOF] after M inserted (U0 already spent on-chain, zero RBF): o_in_tx_pool=true o_in_accepted=true
+VULNERABILITY CONFIRMED (W2-1): orphan O spending already-spent confirmed UTXO U0 was unorphaned into transaction_pool and broadcast!
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 5.11s
+error: test failed, to rerun pass `--test w21`

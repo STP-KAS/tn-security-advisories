@@ -1,0 +1,89 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wallet = { version = "2.3.0-tn14.1", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:148:1
+    |
+148 | kaspa-wallet-cli-wasm = { version = "2.3.0-tn14.1", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wasm = { version = "2.3.0-tn14.1", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:159:1
+    |
+159 | kaspa-wrpc-example-subscriber = { version = "2.3.0-tn14.1", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:156:1
+    |
+156 | kaspa-wrpc-proxy = { version = "2.3.0-tn14.1", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:270:1
+    |
+270 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:338:1
+    |
+338 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crypto/field-tower/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ruint = { workspace = true, optional = true }
+13 + [lints]
+   |
+warning: `kaspa-field-tower` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/build/kaspa-mining/060bd696b4f6f658/out/kaspa_mining-060bd696b4f6f658)
+
+running 3 tests
+test manager_tests::tests::tb_f2_ancestor_rbf_spends_replaced_descendant_output ... [tb f2 descendant] result=Ok | after R: P pool=false | C pool=false | R pool=true
+ok
+test manager_tests::tests::tb_f2_self_rbf_spends_replaced_parent_output ... [tb f2 direct] P2P Allowed result=Ok | after R: P pool=false | R pool=true
+ok
+test manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic ... After 2nd insert: res=Ok("Ok"), orphans=1, txs=1, est_size=514, limit=514
+
+thread 'manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic' (2012369) panicked at mining/src/mempool/validate_and_insert_transaction.rs:123:13:
+Transactions in mempool: 2, max: 1000000, mempool bytes size: 1028, max: 514
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    manager_tests::tests::test_repro_orphan_pool_duplicate_eviction_panic
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p kaspa-mining --lib`

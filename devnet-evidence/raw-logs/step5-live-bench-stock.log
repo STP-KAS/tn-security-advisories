@@ -1,0 +1,30 @@
+[stock] START 2026-12-27 04:04:22 bin=/tmp/step5-bin/kaspad-stock
+[stock] ISOLATION_CHECK listening=loopback:<port>,loopback:<port>,loopback:<port>,loopback:<port>,
+[stock] ISOLATION_CHECK non_loopback_conns=0
+2026-12-27 04:04:22 address <wallet-address>
+[stock] MINE_MATURITY_1120_BLOCKS start=2026-12-27 04:04:22
+MINE_NOPOW_OK blocks=1120 non_cb_txs=0 elapsed_ms=2818 tpl_p50_ms=0.56 tpl_p95_ms=0.69
+[stock] BUILD_AND_SUBMIT_STD_60 start=2026-12-27 04:04:25
+2026-12-27 04:04:25 spendable utxos 119
+2026-12-27 04:04:25 built 60 large txs into /tmp/step5-live-stock/std.txs
+2026-12-27 04:04:25 submitmany start idx 0..60 of 60
+2026-12-27 04:04:25 submitmany done ok 60 err 0
+[stock] SUBMIT_STD_60_MS=113
+2026-12-27 04:04:25 server_version 2.3.0-tn14.1 synced true daa 1120 blocks 1120 pmt 1798340664216 mempool_txs 60 orphans 0 mempool_est_bytes 23640
+2026-12-27 04:04:25 feeest verbose: next_block_template_feerate min=inf median=inf max=inf ready_count=60 ready_mass=97440
+[stock] MINE_DRAIN_STD start=2026-12-27 04:04:25
+MINE_NOPOW_OK blocks=4 non_cb_txs=60 elapsed_ms=28 tpl_p50_ms=0.86 tpl_p95_ms=4.84
+[stock] BUILD_AND_SUBMIT_HEAVY_40 start=2026-12-27 04:04:25
+2026-12-27 04:04:25 spendable utxos 63
+2026-12-27 04:04:25 built 40 large txs into /tmp/step5-live-stock/heavy.txs
+2026-12-27 04:04:26 submitmany start idx 0..40 of 40
+2026-12-27 04:04:26 submitmany done ok 40 err 0
+[stock] SUBMIT_HEAVY_40_MS=94
+2026-12-27 04:04:26 server_version 2.3.0-tn14.1 synced true daa 1124 blocks 1124 pmt 1798340664216 mempool_txs 40 orphans 0 mempool_est_bytes 63760
+2026-12-27 04:04:26 feeest verbose: next_block_template_feerate min=inf median=inf max=inf ready_count=60 ready_mass=97440
+[stock] MINE_DRAIN_HEAVY start=2026-12-27 04:04:26
+MINE_NOPOW_OK blocks=4 non_cb_txs=40 elapsed_ms=36 tpl_p50_ms=1.23 tpl_p95_ms=9.20
+[stock] STATUS_FINAL 2026-12-27 04:04:26
+2026-12-27 04:04:26 server_version 2.3.0-tn14.1 synced true daa 1128 blocks 1128 pmt 1798340664216 mempool_txs 0 orphans 0 mempool_est_bytes 0
+[stock] DAEMON_METRICS rss_kb=124548 cpu_time=00:00:05
+[stock] CLEAN_SHUTDOWN_AND_CLEANUP 2026-12-27 04:04:26

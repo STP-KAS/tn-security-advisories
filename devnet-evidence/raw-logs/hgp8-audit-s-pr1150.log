@@ -1,0 +1,69 @@
+warning: unused workspace dependency `kaspa-wallet`
+   --> Cargo.toml:141:1
+    |
+141 | kaspa-wallet = { version = "2.3.0", path = "wallet/native" }
+    | ^^^^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `kaspa-wallet`
+warning: unused workspace dependency `kaspa-wallet-cli-wasm`
+   --> Cargo.toml:142:1
+    |
+142 | kaspa-wallet-cli-wasm = { version = "2.3.0", path = "wallet/wasm" }
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wallet-cli-wasm`
+warning: unused workspace dependency `kaspa-wasm`
+   --> Cargo.toml:147:1
+    |
+147 | kaspa-wasm = { version = "2.3.0", path = "wasm" }
+    | ^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wasm`
+warning: unused workspace dependency `kaspa-wrpc-example-subscriber`
+   --> Cargo.toml:153:1
+    |
+153 | kaspa-wrpc-example-subscriber = { version = "2.3.0", path = "rpc/wrpc/examples/subscriber" }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-example-subscriber`
+warning: unused workspace dependency `kaspa-wrpc-proxy`
+   --> Cargo.toml:150:1
+    |
+150 | kaspa-wrpc-proxy = { version = "2.3.0", path = "rpc/wrpc/proxy" }
+    | ^^^^^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `kaspa-wrpc-proxy`
+warning: unused workspace dependency `serde_bytes`
+   --> Cargo.toml:262:1
+    |
+262 | serde_bytes = "0.11.12"
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `serde_bytes`
+warning: unused workspace dependency `workflow-d3`
+   --> Cargo.toml:327:1
+    |
+327 | workflow-d3 = { version = "0.19.0" }
+    | ^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `workflow-d3`
+warning: workspace (manifest) generated 7 warnings
+   Compiling kaspa-mining v2.3.0 (<local>/pr1150-bytecap-test/rusty-kaspa/mining)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.25s
+     Running unittests src/lib.rs (target/debug/build/kaspa-mining/ecbaf642633235fe/out/kaspa_mining-ecbaf642633235fe)
+
+running 1 test
+[audit] S insert G: Ok
+[audit] S G orphan=true
+[audit] S before: pool=1 orphans=1 est_size=514 sum_sizes=514
+[audit] S evicting insert: Ok
+[audit] S after eviction: pool=2 orphans=1 est_size=1028 sum_sizes=1028
+[audit] S P pool=false G orphan=true G pool=false
+[audit] S insert X: Ok accepted=0
+[audit] S after X: pool=2 orphans=2 est_size=1028 sum_sizes=1028
+[audit] S end: G orphan=true G pool=false
+test manager_tests::tests::audit_s_partially_unorphaned_redeemer_after_parent_evicted ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s
+

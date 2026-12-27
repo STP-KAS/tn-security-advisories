@@ -1,0 +1,63 @@
+     Locking 23 packages to highest compatible versions
+    Updating kaspa-addresses v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/addresses) -> v2.3.0
+    Updating kaspa-consensus v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus) -> v2.3.0
+    Updating kaspa-consensus-client v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/client) -> v2.3.0
+    Updating kaspa-consensus-core v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/core) -> v2.3.0
+    Updating kaspa-consensus-notify v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/notify) -> v2.3.0
+    Updating kaspa-consensusmanager v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/components/consensusmanager) -> v2.3.0
+    Updating kaspa-core v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/core) -> v2.3.0
+    Updating kaspa-database v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/database) -> v2.3.0
+    Updating kaspa-hashes v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/hashes) -> v2.3.0
+    Updating kaspa-math v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/math) -> v2.3.0
+    Updating kaspa-merkle v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/merkle) -> v2.3.0
+    Updating kaspa-mining v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/mining) -> v2.3.0
+    Updating kaspa-mining-errors v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/mining/errors) -> v2.3.0
+    Updating kaspa-muhash v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/muhash) -> v2.3.0
+    Updating kaspa-notify v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/notify) -> v2.3.0
+    Updating kaspa-pow v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/pow) -> v2.3.0
+    Updating kaspa-seq-commit v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/seq-commit) -> v2.3.0
+    Updating kaspa-smt v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/smt) -> v2.3.0
+    Updating kaspa-smt-store v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/consensus/smt-store) -> v2.3.0
+    Updating kaspa-txscript v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/txscript) -> v2.3.0
+    Updating kaspa-txscript-errors v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/crypto/txscript/errors) -> v2.3.0
+    Updating kaspa-utils v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/utils) -> v2.3.0
+    Updating kaspa-wasm-core v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-master/wasm/core) -> v2.3.0
+warning: method `remove_redeemers_of` is never used
+   --> <local>/tn14-ongoing-study/track-b-local/wt-master/mining/src/mempool/model/orphan_pool.rs:233:19
+    |
+ 43 | impl OrphanPool {
+    | --------------- method in this implementation
+...
+233 |     pub(crate) fn remove_redeemers_of(&mut self, transaction_id: &TransactionId) -> RuleResult<Vec<MempoolTransaction>> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kaspa-mining` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests/w21.rs (target/debug/build/trackb-itest/c8eac286bc30dfcb/out/w21-c8eac286bc30dfcb)
+
+running 3 tests
+test wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection ... [W2-1 PROOF] after M inserted (U0 already spent on-chain, zero RBF): o_in_tx_pool=false o_in_accepted=false
+ok
+test wave2_f2_sequence_lock_unaccepted_daa_score_wraparound ... [W2-2 PROOF] pov_daa_score=1010 relative_lock=50 insert_result=Ok(1)
+
+thread 'wave2_f2_sequence_lock_unaccepted_daa_score_wraparound' (2016143) panicked at tests/w21.rs:243:5:
+BUG CONFIRMED (W2-2): child C with 50-block relative sequence lock on unconfirmed parent P bypassed mempool validation (c_id=<txid>)!
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test wave2_f3_feerate_stats_storage_mass_zero_infinity ... [W2-3 PROOF] expected_feerate=307.881773 (norm_mass=1624) | got min=inf median=inf max=inf
+
+thread 'wave2_f3_feerate_stats_storage_mass_zero_infinity' (2016245) panicked at tests/w21.rs:293:5:
+BUG CONFIRMED (W2-3): feerate_stats returned non-finite feerate (Infinity/NaN) because storage_mass == 0!
+FAILED
+
+failures:
+
+failures:
+    wave2_f2_sequence_lock_unaccepted_daa_score_wraparound
+    wave2_f3_feerate_stats_storage_mass_zero_infinity
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.26s
+
+error: test failed, to rerun pass `--test w21`

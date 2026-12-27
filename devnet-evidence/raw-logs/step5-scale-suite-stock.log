@@ -1,0 +1,25 @@
+   Compiling step5-scale-stock v0.1.0 (<local>/tn14-ongoing-study/track-b-local/step5-scale/harness-stock)
+warning: unused variable: `i`
+   --> tests/step5_scale_suite.rs:269:9
+    |
+269 |     for i in 0..n {
+    |         ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `step5-scale-stock` (test "step5_scale_suite") generated 1 warning (run `cargo fix --test "step5_scale_suite" -p step5-scale-stock` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.26s
+     Running tests/step5_scale_suite.rs (/tmp/cargo-target-master-rro/debug/build/step5-scale-stock/d9be36080f283ccc/out/step5_scale_suite-d9be36080f283ccc)
+
+running 4 tests
+test scale_clean_throughput_regression ... STEP5_RESULT:{"test":"scale_clean_throughput_regression","submitted":1030,"rejects":0,"mined_txs":1030,"remaining_mempool":0,"blocks_mined":3,"insert_ms":255,"mine_ms":405,"total_ms":660,"effective_tps":1560.61,"tpl_p50_us":44594,"tpl_p95_us":58404,"canary_1x_confirmed":10,"canary_5x_confirmed":10,"canary_25x_confirmed":10}
+ok
+test scale_f1_remove_redeemers_of ... STEP5_RESULT:{"test":"scale_f1_remove_redeemers_of","n_parents":100,"orphans_left_after_parent_removal":200,"honest_orphan_lockouts":100,"o1_ghosts_in_txpool":100,"o2_ghosts_in_txpool":100,"total_ghosts":200,"bg_mined":300,"bg_total":300,"canaries_mined":15,"canaries_total":15,"blocks_mined":1,"wall_ms":5952}
+ok
+test scale_f2_remove_double_spends_orphans ... STEP5_RESULT:{"test":"scale_f2_remove_double_spends_orphans","n_orphans":100,"double_spent_orphans_left":200,"honest_orphan_lockouts":100,"o1_ghosts_in_txpool":100,"o2_ghosts_in_txpool":100,"total_ghosts":200,"self_guard_children_unorphaned":10,"self_guard_total":10,"bg_mined":300,"bg_total":300,"canaries_mined":15,"canaries_total":15,"blocks_mined":1,"wall_ms":6034}
+ok
+test scale_f3_build_block_template_sub20pct ... STEP5_RESULT:{"test":"scale_f3_build_block_template_sub20pct","k_invalid":25,"valid_bg":200,"ghosts_before_tpl1":25,"ghosts_after_tpl1":25,"ghosts_after_tpl25":25,"mempool_after_tpl1":225,"tpl1_valid_txs":200,"mempool_before_tpl1":225,"tpl1_us":22694,"tpl2_25_p50_us":167,"tpl2_25_p95_us":22809,"tpl2_25_max_us":22914,"tpl2_25_mean_us":10490,"wall_ms":5411}
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.86s
+

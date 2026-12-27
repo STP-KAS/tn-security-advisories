@@ -1,0 +1,30 @@
+[patched] START 2026-12-27 04:04:26 bin=/tmp/step5-bin/kaspad-patched
+[patched] ISOLATION_CHECK listening=loopback:<port>,loopback:<port>,loopback:<port>,loopback:<port>,
+[patched] ISOLATION_CHECK non_loopback_conns=0
+2026-12-27 04:04:27 address <wallet-address>
+[patched] MINE_MATURITY_1120_BLOCKS start=2026-12-27 04:04:27
+MINE_NOPOW_OK blocks=1120 non_cb_txs=0 elapsed_ms=2852 tpl_p50_ms=0.57 tpl_p95_ms=0.70
+[patched] BUILD_AND_SUBMIT_STD_60 start=2026-12-27 04:04:30
+2026-12-27 04:04:30 spendable utxos 119
+2026-12-27 04:04:30 built 60 large txs into /tmp/step5-live-patched/std.txs
+2026-12-27 04:04:30 submitmany start idx 0..60 of 60
+2026-12-27 04:04:30 submitmany done ok 60 err 0
+[patched] SUBMIT_STD_60_MS=112
+2026-12-27 04:04:30 server_version 2.3.0-tn14.1 synced true daa 1120 blocks 1120 pmt 1798340668966 mempool_txs 60 orphans 0 mempool_est_bytes 23640
+2026-12-27 04:04:30 feeest verbose: next_block_template_feerate min=inf median=inf max=inf ready_count=60 ready_mass=97440
+[patched] MINE_DRAIN_STD start=2026-12-27 04:04:30
+MINE_NOPOW_OK blocks=4 non_cb_txs=60 elapsed_ms=30 tpl_p50_ms=1.01 tpl_p95_ms=6.09
+[patched] BUILD_AND_SUBMIT_HEAVY_40 start=2026-12-27 04:04:30
+2026-12-27 04:04:30 spendable utxos 63
+2026-12-27 04:04:30 built 40 large txs into /tmp/step5-live-patched/heavy.txs
+2026-12-27 04:04:30 submitmany start idx 0..40 of 40
+2026-12-27 04:04:30 submitmany done ok 40 err 0
+[patched] SUBMIT_HEAVY_40_MS=99
+2026-12-27 04:04:30 server_version 2.3.0-tn14.1 synced true daa 1124 blocks 1124 pmt 1798340668966 mempool_txs 40 orphans 0 mempool_est_bytes 63760
+2026-12-27 04:04:30 feeest verbose: next_block_template_feerate min=inf median=inf max=inf ready_count=60 ready_mass=97440
+[patched] MINE_DRAIN_HEAVY start=2026-12-27 04:04:30
+MINE_NOPOW_OK blocks=4 non_cb_txs=40 elapsed_ms=36 tpl_p50_ms=0.99 tpl_p95_ms=9.18
+[patched] STATUS_FINAL 2026-12-27 04:04:30
+2026-12-27 04:04:30 server_version 2.3.0-tn14.1 synced true daa 1128 blocks 1128 pmt 1798340668966 mempool_txs 0 orphans 0 mempool_est_bytes 0
+[patched] DAEMON_METRICS rss_kb=124736 cpu_time=00:00:05
+[patched] CLEAN_SHUTDOWN_AND_CLEANUP 2026-12-27 04:04:31

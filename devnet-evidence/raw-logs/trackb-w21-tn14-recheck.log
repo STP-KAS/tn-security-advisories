@@ -1,0 +1,82 @@
+    Updating crates.io index
+     Locking 49 packages to highest compatible versions
+      Adding block-buffer v0.12.3
+      Adding cmov v0.5.4
+      Adding const-oid v0.10.3
+      Adding crypto-common v0.2.2
+      Adding ctutils v0.4.9
+      Adding darling v0.24.1
+      Adding darling_core v0.24.1
+      Adding darling_macro v0.24.1
+      Adding der v0.8.3
+      Adding digest v0.11.3
+      Adding hmac v0.13.0
+      Adding hybrid-array v0.4.16
+      Adding ident_case v1.0.1
+ Downgrading kaspa-addresses v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/addresses) -> v2.3.0-tn14.1
+ Downgrading kaspa-consensus v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus) -> v2.3.0-tn14.1
+ Downgrading kaspa-consensus-client v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/client) -> v2.3.0-tn14.1
+ Downgrading kaspa-consensus-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/core) -> v2.3.0-tn14.1
+ Downgrading kaspa-consensus-notify v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/notify) -> v2.3.0-tn14.1
+ Downgrading kaspa-consensusmanager v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/components/consensusmanager) -> v2.3.0-tn14.1
+ Downgrading kaspa-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/core) -> v2.3.0-tn14.1
+ Downgrading kaspa-database v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/database) -> v2.3.0-tn14.1
+      Adding kaspa-field-tower v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/field-tower)
+ Downgrading kaspa-hashes v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/hashes) -> v2.3.0-tn14.1
+ Downgrading kaspa-math v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/math) -> v2.3.0-tn14.1
+ Downgrading kaspa-merkle v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/merkle) -> v2.3.0-tn14.1
+ Downgrading kaspa-mining v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/mining) -> v2.3.0-tn14.1
+ Downgrading kaspa-mining-errors v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/mining/errors) -> v2.3.0-tn14.1
+ Downgrading kaspa-muhash v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/muhash) -> v2.3.0-tn14.1
+ Downgrading kaspa-notify v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/notify) -> v2.3.0-tn14.1
+ Downgrading kaspa-pow v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/pow) -> v2.3.0-tn14.1
+      Adding kaspa-quhash v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/quhash)
+      Adding kaspa-quhash-store v2.3.0-tn14.1 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/quhash-store)
+ Downgrading kaspa-seq-commit v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/seq-commit) -> v2.3.0-tn14.1
+ Downgrading kaspa-smt v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/smt) -> v2.3.0-tn14.1
+ Downgrading kaspa-smt-store v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/consensus/smt-store) -> v2.3.0-tn14.1
+ Downgrading kaspa-txscript v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/txscript) -> v2.3.0-tn14.1
+ Downgrading kaspa-txscript-errors v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/crypto/txscript/errors) -> v2.3.0-tn14.1
+ Downgrading kaspa-utils v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/utils) -> v2.3.0-tn14.1
+ Downgrading kaspa-wasm-core v2.3.0 (<local>/tn14-ongoing-study/track-b-local/wt-tn14/wasm/core) -> v2.3.0-tn14.1
+      Adding keccak v0.2.4
+      Adding pkcs8 v0.11.0
+      Adding serde_with_macros v3.25.0
+      Adding sha2 v0.11.3
+      Adding shake v0.1.0
+      Adding signature v3.0.0
+      Adding slh-dsa v0.2.0
+      Adding spki v0.8.1
+      Adding sponge-cursor v0.1.0
+      Adding strsim v0.11.1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.02s
+     Running tests/w21.rs (target/debug/build/trackb-itest/0718fddf6448c4ed/out/w21-0718fddf6448c4ed)
+
+running 3 tests
+test wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection ... [W2-1 PROOF] after M inserted (U0 already spent on-chain, zero RBF): o_in_tx_pool=true o_in_accepted=true
+
+thread 'wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection' (2015826) panicked at tests/w21.rs:189:5:
+VULNERABILITY CONFIRMED (W2-1): orphan O spending already-spent confirmed UTXO U0 was unorphaned into transaction_pool and broadcast!
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test wave2_f2_sequence_lock_unaccepted_daa_score_wraparound ... [W2-2 PROOF] pov_daa_score=1010 relative_lock=50 insert_result=Ok(1)
+
+thread 'wave2_f2_sequence_lock_unaccepted_daa_score_wraparound' (2015896) panicked at tests/w21.rs:243:5:
+BUG CONFIRMED (W2-2): child C with 50-block relative sequence lock on unconfirmed parent P bypassed mempool validation (c_id=<txid>)!
+FAILED
+test wave2_f3_feerate_stats_storage_mass_zero_infinity ... [W2-3 PROOF] expected_feerate=307.881773 (norm_mass=1624) | got min=inf median=inf max=inf
+
+thread 'wave2_f3_feerate_stats_storage_mass_zero_infinity' (2015973) panicked at tests/w21.rs:293:5:
+BUG CONFIRMED (W2-3): feerate_stats returned non-finite feerate (Infinity/NaN) because storage_mass == 0!
+FAILED
+
+failures:
+
+failures:
+    wave2_f1_confirmed_utxo_spend_orphan_stale_ghost_injection
+    wave2_f2_sequence_lock_unaccepted_daa_score_wraparound
+    wave2_f3_feerate_stats_storage_mass_zero_infinity
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.20s
+
+error: test failed, to rerun pass `--test w21`
