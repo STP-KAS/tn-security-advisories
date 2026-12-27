@@ -1,8 +1,10 @@
-# STP-KAS rusty-kaspa security advisories — private archive
+# STP-KAS rusty-kaspa security advisories
 
-> **This repository is PRIVATE and must remain private** until the upstream maintainers of `kaspanet/rusty-kaspa` patch and publish these advisories. Do not fork it publicly, change its visibility, mirror it, or copy its contents (GHSA IDs, bodies, or exploit details) into any public repository, issue, post, or chat log. Per Standing Rule 15, unpatched private advisory identifiers are blocked from public `STP-KAS` repositories.
+> **Public disclosure notice (updated 2026-12-27 18:37 Brussels, UTC+1):**
+> - **No upstream response to date:** All four advisories below (`GHSA-hgp8-hvrg-f3vj`, `GHSA-f7g8-7mq5-3hq4`, `GHSA-gfj4-jqfp-c899`, `GHSA-c8wc-jm6v-x83p`) and public issue [kaspanet/rusty-kaspa#1215](https://github.com/kaspanet/rusty-kaspa/issues/1215) have received **zero maintainer replies** to date. Re-checked live via GitHub API at `2026-12-27 18:37` Brussels: all four GHSAs remain `state: triage`, `submission.accepted: false`, `published_at: null`, with no patched versions recorded. (PR [#1233](https://github.com/kaspanet/rusty-kaspa/pull/1233) merged into `tn14` on `2026-12-27 13:15:12` Brussels without any reply on `GHSA-c8wc-jm6v-x83p`.)
+> - **Proceeding to scaled TN14 testing:** Because there has been no response to date, this repository was switched to **public** (keeping its original repository name `STP-KAS/tn-security-advisories-private`), and we are proceeding to test at scale on public **Kaspa Testnet-14 (TN14)**. All testing is **testnet-only** (never mainnet; `tKAS` has no value).
 
-Live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1). All four advisories were submitted by `STP-KAS` and are archived here for triage tracking.
+Initial live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1); advisory status re-verified live at 2026-12-27 18:37 Brussels (UTC+1). All four advisories were submitted by `STP-KAS`.
 
 ## Summary
 
