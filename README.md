@@ -8,7 +8,7 @@
 >
 > One related upstream event, stated precisely: public PR [kaspanet/rusty-kaspa#1233](https://github.com/kaspanet/rusty-kaspa/pull/1233) was approved with an empty review body and merged into `tn14` on 2026-12-27 13:15:12 Brussels. That is not a reply on `GHSA-c8wc-jm6v-x83p`, which remains `triage` with no patched version recorded.
 
-Initial live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1); advisory status re-verified live at 2026-12-27 18:37 Brussels (UTC+1). All four advisories were submitted by `STP-KAS`.
+Initial live GitHub snapshot taken 2026-12-27 17:40:48 Brussels (UTC+1); advisory status re-verified live at 2026-12-27 18:37 Brussels (UTC+1). All four advisories were submitted by `STP-KAS`. The same four objects were read again at 2026-12-28 16:01 Brussels. State, severity, comment counts, and `submission.accepted` were unchanged. The table for that read is under [Live recheck](#live-recheck-28-december-2026).
 
 ## Summary
 
@@ -36,6 +36,21 @@ All four advisories are in state `triage`, with `published_at`, `closed_at` and 
 - **GHSA-f7g8-7mq5-3hq4**: 1 thread comment(s) by STP-KAS (2026-12-26 13:36:32 Brussels (UTC+1)).
 - **GHSA-gfj4-jqfp-c899**: 2 thread comment(s) by STP-KAS (2026-12-26 13:36:21 Brussels (UTC+1), 2026-12-27 09:06:09 Brussels (UTC+1)).
 - **GHSA-c8wc-jm6v-x83p**: 1 thread comment(s) by STP-KAS (2026-12-26 13:36:30 Brussels (UTC+1)).
+
+## Live recheck, 28 December 2026
+
+Read again through the GitHub API at 16:01 Europe/Brussels on 28 December 2026. This pass re-read state, severity, publish and close fields, `submission.accepted`, `updated_at`, and the comment count. It did not re-read comment bodies, so the 27 December author tally above stays the last author tally. Comment counts did not change.
+
+| Advisory | state | severity | comments | submission.accepted | published_at | closed_at | withdrawn_at | updated_at (UTC) |
+| --- | --- | --- | ---: | --- | --- | --- | --- | --- |
+| GHSA-hgp8-hvrg-f3vj | triage | medium | 1 | false | null | null | null | 2026-12-24 20:33:50 |
+| GHSA-f7g8-7mq5-3hq4 | triage | medium | 1 | false | null | null | null | 2026-12-25 12:15:12 |
+| GHSA-gfj4-jqfp-c899 | triage | high | 2 | false | null | null | null | 2026-12-25 14:37:05 |
+| GHSA-c8wc-jm6v-x83p | triage | high | 1 | false | null | null | null | 2026-12-25 15:09:23 |
+
+Each `updated_at` is still the submission time. No patched version was present. Issue #1215 was still `open`, with 0 comments, and its `updated_at` was still 2026-12-25 12:15:14 UTC (13:15:14 Brussels). PR #1233 was still merged, merge commit `546fd3cd`, merged at 2026-12-27 12:15:12 UTC (13:15:12 Brussels).
+
+The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth advisory and did not re-test these four bug classes. The public high-TPS endurance log already records that its own scale run did not exercise them either. `cargo test -p kaspa-txscript --lib` on `tn14` at `546fd3cd` (177 passed, 0 failed, 3 ignored) is a source-tree result. The running binary on that day was still `kaspad 2.3.0-tn14.1`, which was not rebuilt from `546fd3cd`. That test run does not mark `GHSA-c8wc-jm6v-x83p` patched. The advisory object is still `triage`, with `published_at` null.
 
 ## Public cross-references
 
