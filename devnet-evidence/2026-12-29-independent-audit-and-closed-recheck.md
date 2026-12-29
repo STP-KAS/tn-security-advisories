@@ -79,11 +79,50 @@ Release `sighash_density` bench from this commit, 3 samples, the upstream harnes
 
 TN14's target block interval is 100 ms. On this host the cached block workloads sit under that median, and one sample of `legacy_six_flags` went over it (106 ms). That is not the 1.51 s class reported for the uncached path. The first uncached hash for each sighash flag is still charged only as the 32-unit push. This bench does not mark the advisory patched.
 
+## Scale pass, same day
+
+Same host. Still no public TN14 peer, and the running public `kaspad` was not restarted. These runs raise the counts above the first pass.
+
+### Mempool, commit `546fd3cd`
+
+- **GHSA-hgp8**, 1000 ordinary fillers plus one dual-member transaction. The fatal assert fired: `Transactions in mempool: 1002, max: 1000000, mempool bytes size: 515028, max: 514514`. The count in that message includes the transaction being inserted. The count cap was not the side that failed.
+- **GHSA-f7g8**, 250 independent self-RBF replacements in one mempool. All 250 were stored in the ready pool after the parent each one spent had been removed. Ready-pool count at the end was 250.
+- **GHSA-gfj4**, the same `TestConsensus` harness with 1000 orphan pairs, 300 background transactions, and 15 canaries. Debug wall time 3455 ms.
+
+| Result | n=100 (first pass) | n=1000 |
+| --- | ---: | ---: |
+| Double-spent orphans still present | 200 | 499 |
+| Honest orphan lockouts | 100 | 260 |
+| Ghosts in the ready pool | 200 | 397 |
+| Background transactions mined | 300 / 300 | 300 / 300 |
+| Canaries mined | 15 / 15 | 15 / 15 |
+
+The stock orphan pool cap is 500 transactions. The n=100 run sits under that cap and every pair became a ghost. The n=1000 run fills the cap: 499 double-spent orphans remained, and 397 ghosts still entered the ready pool. The defect does not need a larger pool than the cap in order to fire.
+
+### `GHSA-c8wc` on tag `v2.3.0-tn14.1`
+
+Commit `e14645cb`. `OpSigHash` on that commit calls `calc_schnorr_signature_hash` directly. The density harness is not in the tag. The same harness used for the cached tip was built against this commit and run as a release bench, 3 samples. This is a local build of that commit. It is not the public node, and it is not a run of the installed `kaspad` process.
+
+| Workload | Uncached median ms | Cached tip median ms |
+| --- | ---: | ---: |
+| single_tx_max_calls | 1992.691 | 39.748 |
+| block_max_calls | 332.954 | 58.238 |
+| block_four_flags | 272.278 | 73.550 |
+| block_six_flags | 264.530 | 89.637 |
+| large_spk_fixed | 1797.764 | 36.744 |
+| large_spk_six_flags | 1806.250 | 45.990 |
+| legacy_block_max_calls | 605.369 | 93.040 |
+| block_prime_six | 321.368 | 87.138 |
+| legacy_prime_six | 624.627 | 82.682 |
+| legacy_six_flags | 493.007 | 79.781 |
+
+On this host the large-script workloads take about 1.8 s, and the densest single transaction takes about 2.0 s. `block_max_calls` takes about 333 ms. TN14's target interval is 100 ms. The cached tip, measured earlier on the same host with the same harness, is in the tens of milliseconds for these workloads. The tag build is the 1.5 s class. The tip cache removes that class and does not change the 32-unit price. The advisory is still not marked patched.
+
 ## What was not done
 
 - No comment and no new post on PR #1150, PR #1233, issue #1215, issue #1212, or any of the four private advisories.
 - No crash or resource test against the public TN14 node, and no test against TN10.
-- The tagged binary `v2.3.0-tn14.1` was not rebuilt and was not re-benchmarked.
+- The installed public `kaspad` binary was not the process under the bench. The uncached numbers are from a local release build of commit `e14645cb`.
 - Candidate fix diffs from the study were not compiled in this recheck. PR #1150 was not re-run today.
 
 ---

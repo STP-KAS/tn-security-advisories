@@ -6,7 +6,7 @@ Compiled 2026-12-27 (Europe/Brussels, UTC+1) by TN10 ops, run with Grok Bot. All
 
 ## 29 December 2026
 
-- [Independent audit read and closed recheck](2026-12-29-independent-audit-and-closed-recheck.md). The four advisory objects were still `triage`. On `546fd3cd`, in-process tests still hit the byte-cap assert, still accepted both RBF ghost shapes, and a 100-pair `TestConsensus` run still produced 200 ready-pool ghosts. A release `sighash_density` bench on that cached tip measured block workloads in tens of milliseconds on one desk host. The tagged `v2.3.0-tn14.1` binary was not re-benchmarked. The public node was not used.
+- [Independent audit read and closed recheck](2026-12-29-independent-audit-and-closed-recheck.md). The four advisory objects were still `triage`. On `546fd3cd`, in-process tests still hit the byte-cap assert, still accepted both RBF ghost shapes, and a 100-pair `TestConsensus` run still produced 200 ready-pool ghosts. A later scale pass on the same commit used 1000 fillers, 250 self-RBF ghosts, and 1000 orphan pairs (397 ready-pool ghosts once the 500-orphan cap was full). A release bench of commit `e14645cb` measured the uncached `OpSigHash` path in the 1.8–2.0 s class for the large-script workloads. The public node was not used.
 
 ## What was already in this repository
 
