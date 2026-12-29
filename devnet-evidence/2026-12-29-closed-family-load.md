@@ -102,6 +102,14 @@ The same stock `546fd3cd` binary was started again on the same closed datadirs. 
 
 No panic line appeared in either segment. The local price measurement for `OpSigHash` is in the [per-advisory status](2026-12-29-per-advisory-status.md). That charge was not loaded into these nodes.
 
+## Through 16:21, same processes
+
+The peer node's log rotated at 16:14:49. The process did not restart. The rotated segment holds 555 eviction windows summing to 142973, and its last line removed 1503 at 16:14:45. The live segment, counted at 16:21, holds 28 windows summing to 8831. Together that is 583 windows and 151804 evictions. The largest peer window in the whole history is still 1711 at 14:00:49. The live segment's largest line removed 1487 at 16:15:45, and its latest line at 16:21:25 removed 5.
+
+The first node's log did not rotate. At the same scan it had 310 windows summing to 229873. Its largest line is still 3434 at 15:36:12. Its latest line at 16:21:45 removed 3. Both nodes had an eviction line inside the last minute.
+
+The restarted driver window was at 1961 s: 2269 parent accepts, 381045 rejects, duplicate 11368, mempool-full 97951, orphan-pool-full 263892, double-spend 7834, fee 0. The mixed child counter was 4613. Grandchild accepts were 468. Five resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1647. Mined templates were 163, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 922. Neither log contained `panicked at`.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
