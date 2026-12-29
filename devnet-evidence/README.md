@@ -4,6 +4,10 @@ This directory collects the closed-environment, local devnet, real-`TestConsensu
 
 Compiled 2026-12-27 (Europe/Brussels, UTC+1) by TN10 ops, run with Grok Bot. All testing described here was local and isolated (unit tests, real `TestConsensus` harnesses, or loopback-only `--devnet` nodes). Nothing here is a mainnet result. tKAS has no value.
 
+## 29 December 2026
+
+- [Independent audit read and closed recheck](2026-12-29-independent-audit-and-closed-recheck.md). The four advisory objects were still `triage`. On `546fd3cd`, in-process tests still hit the byte-cap assert, still accepted both RBF ghost shapes, and a 100-pair `TestConsensus` run still produced 200 ready-pool ghosts. A release `sighash_density` bench on that cached tip measured block workloads in tens of milliseconds on one desk host. The tagged `v2.3.0-tn14.1` binary was not re-benchmarked. The public node was not used.
+
 ## What was already in this repository
 
 The advisory bodies and every thread comment were already archived verbatim under [`../advisories/`](../advisories/). Those texts already contain the original reproduction descriptions, measured results, and the candidate-fix diffs posted as follow-ups:
