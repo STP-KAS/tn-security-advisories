@@ -86,6 +86,14 @@ At 3232 seconds into this phase the driver had 4507 parent accepts and 622677 re
 
 The family-receiving node was still logging the high-priority orphan pool at 500 of 500. Neither log contained `panicked at`, `Exiting`, or the byte-cap assert text. Both closed processes were still up. About an hour of this eviction has now passed, against the roughly two minutes that preceded the 24 December process exits.
 
+## Through 15:22, still the stock binary
+
+A scan at 15:22 Europe/Brussels counted 221 eviction windows on the first node, summing to 155989, and 374 windows on the second node, summing to 93665. The largest window on the first node was 3117 at 15:18:51. The paired window at 15:20:01 removed 3111 in the same 10 seconds as 3107 P2P accepts and 4 RPC accepts. The second node's largest window of the run was still 1711 at 14:00:49. Mined output stayed at 4 transactions per 10 seconds.
+
+At 5103 seconds the driver had 6534 parent accepts and 985445 rejects. The reject buckets were duplicate 53096, mempool-full 364710, orphan-pool-full 541211, double-spend 26428, fee 0. The mixed child counter was 4924. Grandchild accepts were 515. Ten resubmits had been accepted by the RPC. Membership probes were still `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 2947. Mined templates were 424, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 687.
+
+Neither log contained `panicked at`, `Exiting`, or the byte-cap assert text. This process is still the stock `546fd3cd` binary. A separate in-library recheck of a local patch is recorded in the [per-advisory status](2026-12-29-per-advisory-status.md). That patch was not loaded into these nodes.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
