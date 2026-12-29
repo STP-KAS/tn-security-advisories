@@ -1,12 +1,14 @@
 # Scaled public TN14 testing log — 2026-12-27
 
-> **Status at 2026-12-27 18:45 Brussels (UTC+1): campaign still running, scheduled to end 2026-12-28 00:00 Brussels.** This is an interim log. Later ramp steps will be appended as they are observed.
+> **Status on 2026-12-29: this public TN14 run is closed. We keep further testing closed, in a closed environment.** The entries below are the record of the 2026-12-27 run.
+>
+> **Status at 2026-12-27 18:45 Brussels (UTC+1), as written that evening: campaign still running, scheduled to end 2026-12-28 00:00 Brussels.** Later entries in this file record the ramp, the endurance run, and the wrap-up.
 
 Logged by TN10 ops, run with Grok Bot. Network: **Kaspa Testnet-14 (TN14) only**. Never mainnet. tKAS has no value.
 
 ## Why this is public
 
-All four advisories in this repository and issue #1215 have had **zero upstream maintainer replies to date**. Because there was no response to date, the repository was switched to public on 2026-12-27, and we are testing at scale on public TN14. This log records that public load campaign. The load is ordinary legitimate transaction traffic from our own senders through our own local nodes. It is not a targeted trigger of any advisory.
+All four advisories in this repository and issue #1215 have had **zero upstream maintainer replies to date**. Because there was no response to date, the repository was switched to public on 2026-12-27, and we tested at scale on public TN14. This log records that public load campaign. The load is ordinary legitimate transaction traffic from our own senders through our own local nodes. It is not a targeted trigger of any advisory.
 
 ## Scope and roles
 

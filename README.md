@@ -4,7 +4,7 @@
 >
 > There has been **zero upstream response to date** on all four advisories — `GHSA-hgp8-hvrg-f3vj`, `GHSA-f7g8-7mq5-3hq4`, `GHSA-gfj4-jqfp-c899`, `GHSA-c8wc-jm6v-x83p` — and on public issue [kaspanet/rusty-kaspa#1215](https://github.com/kaspanet/rusty-kaspa/issues/1215). No maintainer has replied in any of the four advisory threads, and issue #1215 has 0 comments. All four advisories are still `state: triage`, `submission.accepted: false`, `published_at: null`, with no patched version recorded.
 >
-> **Because there was no response to date, we are now testing in public on Kaspa Testnet-14 (TN14).** This repository, [`STP-KAS/tn-security-advisories`](https://github.com/STP-KAS/tn-security-advisories), is public. All testing is **testnet only, never mainnet**. tKAS has no value.
+> **We keep testing closed, in a closed environment.** The public Kaspa Testnet-14 (TN14) load run on 2026-12-27 stays in this repository as the record of that run. This repository, [`STP-KAS/tn-security-advisories`](https://github.com/STP-KAS/tn-security-advisories), is public. All testing is **testnet only, never mainnet**. tKAS has no value.
 >
 > One related upstream event, stated precisely: public PR [kaspanet/rusty-kaspa#1233](https://github.com/kaspanet/rusty-kaspa/pull/1233) was approved with an empty review body and merged into `tn14` on 2026-12-27 13:15:12 Brussels. That is not a reply on `GHSA-c8wc-jm6v-x83p`, which remains `triage` with no patched version recorded.
 
@@ -57,10 +57,10 @@ The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth a
 - Issue [kaspanet/rusty-kaspa#1215](https://github.com/kaspanet/rusty-kaspa/issues/1215) — *txrelay: dynamic P2P throttling disabled by reversed saturating_sub and stays stuck throttled at 0 TPS* — `open`, opened 2026-12-25 13:15:14 Brussels (UTC+1) by `STP-KAS`, 0 comments. None of the four advisory bodies or threads reference #1215; it is listed here only as the requested cross-reference.
 - PR [kaspanet/rusty-kaspa#1233](https://github.com/kaspanet/rusty-kaspa/pull/1233) — *Cache signature hashes per input and sighash type* — `closed`, merged 2026-12-27 13:15:12 Brussels (UTC+1) into `tn14` (merge commit `546fd3cd`, current `origin/tn14` tip). It changes `OpSigHash` to use a cached signature hash, the same opcode GHSA-c8wc-jm6v-x83p reports, but that advisory is still `triage` with no patched version recorded, and we have not re-verified whether #1233 fully resolves it. See [advisories/GHSA-c8wc-jm6v-x83p.md](advisories/GHSA-c8wc-jm6v-x83p.md).
 
-## Closed-environment evidence and public TN14 testing
+## Closed-environment evidence
 
 - [Closed-environment and devnet evidence](devnet-evidence/README.md): local reports, dossiers, cross-audits and raw logs for the four advisories, issue #1215 and PR #1233, sanitized for this public repository.
-- [Scaled public TN14 testing log, 2026-12-27](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md): interim log of the public TN14 load campaign (baseline 78 tx/s, +14% to 90, +40% to 109, then the next +40% ramp), with anonymized peer health, the zero-overlap worker check, and live `kaspad` Evidence A inclusion checks.
+- [Scaled public TN14 testing log, 2026-12-27](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md): record of the closed 2026-12-27 public TN14 load run (baseline 78 tx/s, +14% to 90, +40% to 109, then the next +40% ramp), with anonymized peer health, the zero-overlap worker check, and live `kaspad` Evidence A inclusion checks. Further testing stays in the closed environment.
 
 ## Layout
 
@@ -68,7 +68,7 @@ The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth a
 - `advisories/GHSA-*.md` — one file per advisory with live fields, exact description, thread comments and cross-references
 - `advisories/raw/` — verbatim GitHub API JSON snapshots
 - [`devnet-evidence/`](devnet-evidence/README.md) — closed-environment, local devnet, real-`TestConsensus` and loopback `kaspad` reports, cross-audits and raw test logs behind the four advisories, issue #1215 and PR #1233
-- [`tn14-public-testing/`](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md) — ongoing public TN14 scaled load campaign log
+- [`tn14-public-testing/`](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md) — record of the closed 2026-12-27 public TN14 load run
 
 ---
 [Disclaimer](DISCLAIMER.md)
