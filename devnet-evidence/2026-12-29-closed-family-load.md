@@ -70,6 +70,14 @@ The 100% e-tps figure on the same throughput line is a mining-efficiency sample 
 
 This stretch had already run longer than the roughly two minutes of eviction that preceded the 24 December process exits, and both closed processes were still up at 14:02. The library assert is unchanged. The 24 December lines are unchanged. The run is planned for five hours from the start of this phase. Later sections will be appended from the same counters.
 
+## Through 14:22, same picture at a larger count
+
+A scan at 14:22 Europe/Brussels counted 67 eviction windows on the first node, summing to 19047, and 108 windows on the second node, summing to 33091. The first node's largest window was 1224 at 14:21:39, in the same 10 seconds as 1224 P2P accepts and 4 RPC accepts. The second node's largest window was still 1711 at 14:00:49. A later second-node window was 1306 at 14:21:40. The early ~500-transaction bursts were the first minutes of the run. Later bursts are larger, and they still land in the same window as the P2P accepts. Mined output on the throughput line stayed at 4 transactions per 10 seconds.
+
+At 1471 seconds into this phase the driver had 2233 parent accepts and 281201 rejects. The reject buckets were duplicate 10388, mempool-full 97373, orphan-pool-full 164527, double-spend 8913, fee 0. The mixed child counter was 3531. Grandchild accepts were 422. Four resubmits had been accepted by the RPC. Membership probes were still `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 2946, against 2945 at the 320 second mark. Mined templates were 122, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 385.
+
+The family-receiving node was still logging the high-priority orphan pool at 500 of 500 at 14:22. Neither log contained `panicked at`, `Exiting`, or the byte-cap assert text. Both closed processes were still up. Disk space was not under pressure. The sampled pool staying near 3000 while the eviction sums climbed by tens of thousands is the same mechanism as the first minutes: low-priority relays are removed, and the high-priority fill is what mining slowly drains.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
