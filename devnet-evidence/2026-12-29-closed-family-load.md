@@ -128,6 +128,14 @@ A scan at 17:51 found 500 eviction windows on the first node, summing to 431263.
 
 The driver window was at 7375 s: 9810 parent accepts, 1452611 rejects, duplicate 73244, mempool-full 416533, orphan-pool-full 935447, double-spend 27387, fee 0. The mixed child counter was 6880. Grandchild accepts were 650. Twenty-two resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1647. Mined templates were 613, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1372. Neither log contained `panicked at`.
 
+## Through 18:21, same processes
+
+The peer log rotated again at 18:10:09. The process did not restart. The oldest rotated segment is still 555 windows summing to 142973. The segment that closed at 18:10 is 565 windows summing to 160172, and its last line removed 1 at 18:10:00. The live segment, counted at 18:21, is 61 windows summing to 16117. Together that is 1181 windows and 319262 evictions. The live segment's largest line removed 1343 at 18:15:21, and its latest line at 18:21:51 removed 5.
+
+The first node's log did not rotate. At the same scan it had 555 windows summing to 484806. Its largest line is still 3434 at 15:36:12. Three later windows removed 1507 at 18:19:52, 1487 at 18:20:52, and 1471 at 18:21:52.
+
+The driver window was at 9187 s: 11960 parent accepts, 1810694 rejects, duplicate 94033, mempool-full 506027, orphan-pool-full 1176378, double-spend 34256, fee 0. The mixed child counter was 7664. Grandchild accepts were 692. Twenty-nine resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1646. Mined templates were 764, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1523. Neither log contained `panicked at`.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
