@@ -23,7 +23,7 @@ What was run on stock code, closed, on `546fd3cd`:
 - The single-transaction case and a 48-filler case still hit the byte-cap assert.
 - The 1000-filler case still hit it: `mempool bytes size: 515028, max: 514514`, with the count side at `1002` against `1000000`.
 - One closed node filled by RPC stayed up. Eviction only selects low-priority transactions, and an RPC submit is high priority, so that fill never entered the eviction path.
-- Two closed nodes, with families relayed in as low priority, have been evicting since 13:58 Europe/Brussels. At 15:22 the first node had removed 155989 transactions across 221 windows and the second had removed 93665 across 374 windows. The largest paired window was 3111 removed with 3107 peer accepts. The sampled ready pool stayed near 2950. Membership probes were `both_immediate=0` and `both_settled=0`. Neither process panicked. Detail is in the [family load](2026-12-29-closed-family-load.md).
+- Two closed nodes, with families relayed in as low priority, have been evicting since 13:58 Europe/Brussels. At 15:22 the first node had removed 155989 transactions across 221 windows and the second had removed 93665 across 374 windows. The largest paired window was 3111 removed with 3107 peer accepts. The sampled ready pool stayed near 2950. Membership probes were `both_immediate=0` and `both_settled=0`. Neither process panicked. Detail is in the [family load](2026-12-29-closed-family-load.md). That window was stopped at 15:36 by the closed-test disk floor, with no panic and no dual-pool probe, and the stock binary was started again. Log totals through 15:54 are in the family-load page.
 
 That live run shows the eviction path at a higher count, and for longer, than the roughly two minutes before the 24 December exits. It does not show a transaction in both pools, and it does not show the assert. The 24 December lines still show the assert. They still do not name the removed transaction.
 
@@ -76,11 +76,34 @@ What was measured, closed, not on a public node:
 - Tip `546fd3cd`, release, the same workloads in the tens of milliseconds. The cache removes that class. It does not change the price.
 - The family-load templates on the tip binary are 1–5 ms. They are not a measurement of this advisory.
 
-The candidate pricing change charges the uncached hash bytes. It is consensus-breaking. The advisory thread already says it is not a live hotfix and needs an activation gate or a testnet reset. It was not applied here. `patched_versions` stays empty until the maintainers record one. The cache on the tip is a real reduction of the stall. It is not, by itself, a closed advisory.
+The candidate price was executed in the script engine on this tip, with PQ opcodes enabled, and the resulting compute mass was scored with the TN14 block limits: compute 500000, transient 1000000, storage 500000. The charge is one Blake2b chain step of the v2 preimage estimate, 229 bytes for a version-1 transaction plus the script-public-key length, on every call, including a cache hit. It was not loaded into the family-load nodes and it was not run on TN14.
+
+Before that charge, the same pay-to-script-hash script (push `SIG_HASH_ALL`, `OpSigHash`, `OpDrop`, repeated, then `OpTrue`) at compute budget 0 used 73, 149, 415, and 3835 script units for 1, 3, 10, and 100 calls. All four were accepted. The fit is 35 + 38*n, and budget 0 allows 9999 units.
+
+After the charge, on a 35-byte script public key, each call adds 3600 script units. That is three Blake2b blocks of a 264-byte estimate. Measured totals:
+
+| Calls | Units after the charge | Budget 0 | Covering budget | Compute mass before | Compute mass after |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 1 | 3673 | accepts | 0 | 202 | 202 |
+| 2 | 7311 | accepts | 0 | 205 | 205 |
+| 3 | 10949 | rejects | 1 | 208 | 308 |
+| 12694 | 46180807 | rejects | 4618 | 43083 | 500083 |
+
+The slope from one call to the next is 3638 and stayed exact at 3, 100, 1000, 13750, and 12694 calls. A budget-0 rejection stops inside the call that crosses 9999, so the error for three calls reports 10917 units rather than the full 10949. The full totals above are from an unlimited meter.
+
+One call and two calls do not change validity or mass. The same bytes the tip accepts at budget 0 are still accepted, and the compute mass stays 202 and 205. Three calls are the first validity split: the tip accepts the script at 149 units, and the candidate rejects those identical bytes with `ExceededCommittedScriptUnits`. Raising the commit by one budget unit makes three calls valid again, at 308 compute grams, which still fits in a block.
+
+The block-cap split is later. The search found 12693 calls still inside all three TN14 mass limits after the charge. At 12694 calls the current price fits at 43083 compute grams, and the candidate does not: 500083 compute grams, 153012 transient grams, storage mass 0. The executed unit count at that boundary matched the slope. A sender cannot buy the script back into the block by committing a larger budget. The minimum covering budget is already over the compute cap.
+
+The repository's own per-flag test commits 33 script units, the 32-byte hash plus `OpEqual`. On the version-0 input its script public key is 2 bytes, so the v2 estimate is 262 + 2 = 264 bytes and the same 3600-unit step. That test now fails on `SIG_HASH_ALL` with `ExceededCommittedScriptUnits { used: 3600, limit: 33 }`. The tip accepts that commit.
+
+A `SIG_HASH_SINGLE` call on the one-output pay-to-script-hash script cost the same 3673 units. The extra single-output bytes stayed inside the same three-block step. Bytes of a script public key past the 35-byte standard size are already charged at 100 script units per byte before `OpSigHash` runs, so an 800-byte script public key already misses budget 0 on the current engine. The candidate adds a further chain step on top of that: 2400 units at 3 bytes (budget 0 still accepts, 2432 units), 10800 at 800 bytes (covering budget 7 becomes 8), 21600 at 2000 bytes (19 becomes 21), and 96000 at 10000 bytes (99 becomes 109). Those one-call spends still fit in a block.
+
+The cache on the tip still makes the second call with the same flag cheap in CPU. The candidate charges the full 3600 anyway. That is why the price is a consensus change relative to scripts this tip accepts, and why it is not a live hotfix. The advisory object stays unpatched. The 1.8–2.0 second class remains the uncached tag, not this measurement.
 
 ## What is still running
 
-The stock two-node family load is still in its five-hour window. It will keep being appended on the [family-load page](2026-12-29-closed-family-load.md). A panic line, or a probe that finds both pools, would be recorded there and would change the live-process paragraph under `GHSA-hgp8-hvrg-f3vj`. Silence through the rest of the window would leave the live process-exit evidence as the 24 December logs, and would leave the dual-membership mechanism as the library test.
+The first stock family-load window was stopped at 15:36 Europe/Brussels by the closed-test disk floor. Neither node had panicked, and no probe had found both pools. That window's last driver line was elapsed 5964 s, 7737 parent accepts, 1151902 rejects, `both_settled=0`, 496 mined templates. The same stock binary was started again on the same closed datadirs. At 15:54 the logs, including both segments, had 262 eviction windows summing to 203350 on the first node and 464 summing to 109956 on the second. The first node had resumed eviction (68 at 15:54:14). The new driver window was at 350 s, with `both_settled=0` and no panic. Detail is on the [family-load page](2026-12-29-closed-family-load.md). A later panic line, or a probe that finds both pools, would change the live-process paragraph under `GHSA-hgp8-hvrg-f3vj`. Silence through the rest of the window would leave the live process-exit evidence as the 24 December logs.
 
 ## What this page is not
 

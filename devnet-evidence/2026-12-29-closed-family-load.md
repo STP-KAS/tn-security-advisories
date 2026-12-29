@@ -94,6 +94,14 @@ At 5103 seconds the driver had 6534 parent accepts and 985445 rejects. The rejec
 
 Neither log contained `panicked at`, `Exiting`, or the byte-cap assert text. This process is still the stock `546fd3cd` binary. A separate in-library recheck of a local patch is recorded in the [per-advisory status](2026-12-29-per-advisory-status.md). That patch was not loaded into these nodes.
 
+## Disk floor at 15:36, then the same stock binary again
+
+At 15:36 Europe/Brussels the closed-test disk floor stopped both closed nodes and the driver. Neither log contained `panicked at`, `Exiting`, or the byte-cap assert text. The last driver line of that window was elapsed 5964 s: 7737 parent accepts, 1151902 rejects, duplicate 65516, mempool-full 430328, orphan-pool-full 626341, double-spend 29717, fee 0. The mixed child counter was 5247. Grandchild accepts were 527. Twelve resubmits had been accepted by the RPC. Membership probes were still `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 2946. Mined templates were 496, with 0 rejects and 0 template errors. Virtual DAA score was 759. The last eviction line before the stop removed 3434 transactions at 15:36:12.
+
+The same stock `546fd3cd` binary was started again on the same closed datadirs. A scan at 15:54, counting every eviction line in the logs, found 262 windows summing to 203350 on the first node and 464 windows summing to 109956 on the second. The first node's new line at 15:54:14 removed 68. The second node's largest window of the whole log was still 1711 at 14:00:49, and its latest line at 15:54:24 removed 2. The new driver window, which starts its own counters, was at 350 s: 475 parent accepts, 65219 rejects, duplicate 567, mempool-full 16343, orphan-pool-full 47726, double-spend 583, fee 0. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1643. Mined templates were 29, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 788.
+
+No panic line appeared in either segment. The local price measurement for `OpSigHash` is in the [per-advisory status](2026-12-29-per-advisory-status.md). That charge was not loaded into these nodes.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
