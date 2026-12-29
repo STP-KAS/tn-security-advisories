@@ -136,6 +136,12 @@ The first node's log did not rotate. At the same scan it had 555 windows summing
 
 The driver window was at 9187 s: 11960 parent accepts, 1810694 rejects, duplicate 94033, mempool-full 506027, orphan-pool-full 1176378, double-spend 34256, fee 0. The mixed child counter was 7664. Grandchild accepts were 692. Twenty-nine resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1646. Mined templates were 764, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1523. Neither log contained `panicked at`.
 
+## Through 18:51, same processes
+
+A scan at 18:51 found 623 eviction windows on the first node, summing to 518898. The largest line is still 3434 at 15:36:12. The latest line at 18:51:33 removed 1. The peer history is 1346 windows summing to 357571. The two rotated segments are unchanged: 555 windows and 142973 through 16:14, and 565 windows and 160172 through 18:10. The live segment's latest line at 18:51:42 removed 1218. The peer process is still the one started at 15:48.
+
+The driver window was at 10978 s of its 12000 s run: 14591 parent accepts, 2165070 rejects, duplicate 111868, mempool-full 580993, orphan-pool-full 1430008, double-spend 42201, fee 0. The mixed child counter was 8492. Grandchild accepts were 755. Thirty-seven resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1646. Mined templates were 913, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1672. Neither log contained `panicked at`.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
