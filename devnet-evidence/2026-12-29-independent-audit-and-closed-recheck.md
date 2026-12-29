@@ -128,6 +128,8 @@ Same day, after the in-library scale pass. One extra `kaspad` process, built fro
 
 The in-library results above still stand. This process run narrows the live claim: on this closed node, filling the byte cap and accepting both RBF ghost shapes did not stop the process. None of the four advisories is marked patched.
 
+The RPC-only fill and the later two-node family load are recorded in [2026-12-29-closed-family-load.md](2026-12-29-closed-family-load.md). Eviction selection only removes low-priority transactions, which are the P2P arrivals. A mempool filled by RPC does not enter that path.
+
 ## What was not done
 
 - No comment and no new post on PR #1150, PR #1233, issue #1215, issue #1212, or any of the four private advisories.

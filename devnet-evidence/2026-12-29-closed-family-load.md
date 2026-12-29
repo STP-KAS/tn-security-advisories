@@ -1,0 +1,84 @@
+# Closed family load, 29 December 2026
+
+**We keep testing closed, in a closed environment. We have never tested these advisories on TN14.**
+
+This page separates three results that were easy to blur together, and records the closed family load that is still running. None of the four advisories is marked patched.
+
+## The library test
+
+On `546fd3cd`, a transaction left in both the orphan pool and the ready pool, then selected for byte-cap eviction, still trips the fatal assert in `validate_and_insert_transaction.rs`. The 1000-filler case was `mempool bytes size: 515028, max: 514514`, with the count side still far under its maximum (`1002` against `1000000`). `remove_transaction` returns after deleting the orphan copy, so the ready-pool bytes are not freed and the following size check aborts. Inside `kaspad` that abort exits the process. The library test builds both copies directly. It does not show that a normal submit sequence creates them.
+
+## The 24 December TN10 aborts
+
+The desk and Mini logs show that same assert, on the byte-cap side, while eviction was already running. Morning eviction started at 06:52 and the processes died at 06:54:52 and 06:55:11. The evening run evicted from 18:26:51 and died at 18:27:54. Eviction in those windows was hundreds of transactions per 10 seconds. Inflow was payment rails plus a P2P burst of large transactions. The Mini node took that burst entirely from P2P. The lines do not name the transaction that was being removed. They show the assert and the byte counts. They do not, by themselves, prove the removed transaction was in both pools.
+
+## One closed process, RPC only
+
+A later loopback `kaspad` on `546fd3cd`, `--ram-scale=0.1` (100 MB byte cap), took a different path and stayed up.
+
+- A child submitted before its parent entered the orphan pool only. Submitting the parent removed that orphan and left the child in the ready pool only. Submitting the child again was rejected as already in the mempool.
+- The pool was then filled with independent large transactions. Further equal-feerate transactions were rejected because the mempool was full of higher-priority transactions. One higher-feerate transaction was accepted. The log had no eviction line and no panic line.
+- Both replace-by-fee ghost shapes were accepted into the ready pool. Template requests still returned. The info log showed no template error.
+- `getInfo` mempool count stayed at 0 for the whole of that run. That counter is refreshed when a block is processed, and that run mined no blocks. A direct lookup showed the transactions were in the pool. An empty `getInfo` was not an empty mempool.
+
+The process was stopped on purpose after that run. The stop is not a crash. There is no panic line in that log.
+
+## Why that RPC load cannot reach the assert
+
+Eviction only selects ready transactions that arrived at low priority. Low priority is the P2P path. An RPC submit is high priority. `limit_transaction_count` walks low-priority transactions only. If the mempool is full of RPC transactions, a newcomer is rejected with "full with transactions with higher priority" even when its feerate is higher. Nothing is removed, so the byte-cap assert is not on that path.
+
+The first two minutes of a closed family flood, still RPC only, matched that. Parents and children were submitted together, with a grandchild and mixed fees. The high-priority orphan pool sat at its cap of 500, and the node logged that warning. Full-pool rejects and orphan-pool rejects climbed into the thousands. Blocks were accepted. Template time on this build stayed a few milliseconds. This build has the sighash cache, so those times are not a `GHSA-c8wc` measurement. Probes 80 ms after each family found the child in the ready pool only, or in neither pool. Zero probes found it in both. The node log contained no "were evicted" line and no panic.
+
+## Two closed nodes, eviction running
+
+The load was then split. One extra loopback node peered only with the first. Both are devnet, `--ram-scale=0.1`, with proof-of-work skipped so a template can be submitted, and with unsynced mining enabled. The public node was not a peer. Families are submitted to the second node, which relays them. Direct high-feerate transactions are submitted to the first node, which is the one that can evict low-priority transactions. The first node mined 200 blocks before this phase so the earlier high-priority fill was no longer occupying the whole cap.
+
+Eviction on the first node then started. The logger prints a line only in a 10 second window where the eviction counter moved. Counts are the drop in ready-pool length in that window, so a removed parent and its descendants count together. The inflow columns are accepts in the same window, from the throughput line.
+
+| Time (Europe/Brussels) | Evicted | In via RPC | In via P2P |
+| --- | ---: | ---: | ---: |
+| 13:58:08 | 5 |  |  |
+| 13:58:18 | 78 | 71 | 34 |
+| 13:58:28 | 154 | 76 | 4 |
+| 13:58:38 | 450 | 80 | 233 |
+
+The second node evicts as well. It receives the families by RPC and also receives relayed transactions from the first node, and those relays are low priority on arrival. Its early windows were 14, 57, 34, 72, then 324 at 13:58:29.
+
+## Through 14:02, still no assert
+
+A scan at 14:02 Europe/Brussels counted every eviction line since this phase began: 15 windows on the first node, summing to 3196, and 25 windows on the second node, summing to 6079. Neither log contains `panicked at`, `Exiting`, or the byte-cap assert text. Template submits on the mined node were still accepted. Membership probes were still `both_immediate=0` and `both_settled=0`. Two resubmits were accepted by the RPC, and the later probe still did not see a transaction in both pools.
+
+Eviction is bursty, and the bursts line up with P2P accepts:
+
+| Time | Node | Evicted | In via RPC | In via P2P |
+| --- | --- | ---: | ---: | ---: |
+| 13:59:29 | second | 1685 | 23 | 1685 |
+| 13:59:38 | first | 446 | 86 | 359 |
+| 14:00:48 | first | 516 | 4 | 530 |
+| 14:00:49 | second | 1711 | 68 | 1711 |
+| 14:01:48 | first | 529 | 4 | 515 |
+| 14:01:49 | second | 817 | 0 | 817 |
+| 14:02:38 | first | 530 | 12 | 530 |
+
+Between those bursts the first node's P2P inflow was 0 and it logged no eviction. The spacing of the ~500-transaction bursts is about a minute. This snapshot records that pattern. It does not yet explain the spacing.
+
+At 320 seconds into this phase the driver had 571 parent accepts and 58755 rejects. The reject buckets were duplicate 606, mempool-full 18215, orphan-pool-full 39152, double-spend 782, fee 0. The child counter was 2963. That counter mixes child accepts on the second node with direct high-feerate accepts on the first, so it is not a population of one pool. Grandchild accepts were 296. Sampled ready-pool size was 2945. Mined templates were 26, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 289.
+
+The orphan-pool warning explains the largest reject bucket. The node that receives the families is still logging that its high-priority orphan pool is at 500 of 500. Chained children past that cap are rejected before they become ready-pool inserts. The ready pool itself is largely high priority, because those transactions were submitted by RPC. Eviction walks low-priority transactions only, so a new RPC transaction cannot clear that occupancy. It is rejected with "full with transactions with higher priority." Mining is removing about 4 transactions per 10 seconds (0.40 unique transactions per second on the throughput line). That is why the sampled pool stays near 3000 while rejects keep climbing: the high-priority fill stays, and the low-priority relays churn.
+
+The 100% e-tps figure on the same throughput line is a mining-efficiency sample for that small mined set. It means those few mined transactions were unique against the sampled demand. It does not mean the node accepted every submission.
+
+This stretch had already run longer than the roughly two minutes of eviction that preceded the 24 December process exits, and both closed processes were still up at 14:02. The library assert is unchanged. The 24 December lines are unchanged. The run is planned for five hours from the start of this phase. Later sections will be appended from the same counters.
+
+## What would change the wording
+
+If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
+
+## What this run is not
+
+- Not a test on TN14, and not a test against the public node.
+- Not a measurement of uncached `OpSigHash`. This binary is `546fd3cd`.
+- Not a comment on PR #1150, PR #1233, issue #1215, issue #1212, or any private advisory.
+
+---
+[Disclaimer](../DISCLAIMER.md)
