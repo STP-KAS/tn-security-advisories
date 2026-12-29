@@ -110,6 +110,12 @@ The first node's log did not rotate. At the same scan it had 310 windows summing
 
 The restarted driver window was at 1961 s: 2269 parent accepts, 381045 rejects, duplicate 11368, mempool-full 97951, orphan-pool-full 263892, double-spend 7834, fee 0. The mixed child counter was 4613. Grandchild accepts were 468. Five resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1647. Mined templates were 163, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 922. Neither log contained `panicked at`.
 
+## Through 16:52, same processes
+
+A scan at 16:52 found 384 eviction windows on the first node, summing to 292360. The largest line is still 3434 at 15:36:12. Two later windows removed 2596 at 16:51:17 and 2592 at 16:52:27. The peer history, rotated segment plus live segment, is 720 windows summing to 196106. The rotated segment is unchanged at 555 windows and 142973. The live segment's latest line at 16:52:47 removed 4. The peer process is the same one that was started at 15:48.
+
+The driver window was at 3853 s: 5397 parent accepts, 755680 rejects, duplicate 28275, mempool-full 207848, orphan-pool-full 505248, double-spend 14309, fee 0. The mixed child counter was 5398. Grandchild accepts were 536. Fourteen resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1650. Mined templates were 320, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1079. Neither log contained `panicked at`.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
