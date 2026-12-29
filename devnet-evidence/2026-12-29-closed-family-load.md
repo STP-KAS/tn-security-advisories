@@ -122,6 +122,12 @@ A scan at 17:21 found 448 eviction windows on the first node, summing to 365522.
 
 The driver window was at 5584 s: 7497 parent accepts, 1098318 rejects, duplicate 49705, mempool-full 314562, orphan-pool-full 713941, double-spend 20110, fee 0. The mixed child counter was 6124. Grandchild accepts were 613. Sixteen resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1646. Mined templates were 464, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1223. Neither log contained `panicked at`.
 
+## Through 17:51, same processes
+
+A scan at 17:51 found 500 eviction windows on the first node, summing to 431263. The largest line is still 3434 at 15:36:12. The 17:50:40 window removed 1592, and the latest line at 17:50:50 removed 53. The peer history, rotated segment plus live segment, is 1020 windows summing to 278496. The rotated segment is unchanged at 555 windows and 142973. The live segment's latest line at 17:51:29 removed 2. The peer process is still the one started at 15:48.
+
+The driver window was at 7375 s: 9810 parent accepts, 1452611 rejects, duplicate 73244, mempool-full 416533, orphan-pool-full 935447, double-spend 27387, fee 0. The mixed child counter was 6880. Grandchild accepts were 650. Twenty-two resubmits had been accepted by the RPC. Membership probes were `both_immediate=0` and `both_settled=0`. Sampled ready-pool size was 1647. Mined templates were 613, with 0 rejects, 0 template errors, and 0 templates slower than one second. Virtual DAA score was 1372. Neither log contained `panicked at`.
+
 ## What would change the wording
 
 If either closed process exits on the byte-cap assert, this page will record that line and the counters around it. If this eviction continues for the rest of the run with no assert and no transaction found in both pools, the live process-exit evidence stays the 24 December logs, and the dual-membership mechanism stays the library test.
