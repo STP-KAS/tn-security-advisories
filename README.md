@@ -4,7 +4,7 @@
 >
 > There has been **zero upstream response to date** on all four advisories — `GHSA-hgp8-hvrg-f3vj`, `GHSA-f7g8-7mq5-3hq4`, `GHSA-gfj4-jqfp-c899`, `GHSA-c8wc-jm6v-x83p` — and on public issue [kaspanet/rusty-kaspa#1215](https://github.com/kaspanet/rusty-kaspa/issues/1215). No maintainer has replied in any of the four advisory threads, and issue #1215 has 0 comments. All four advisories are still `state: triage`, `submission.accepted: false`, `published_at: null`, with no patched version recorded.
 >
-> **We keep testing closed, in a closed environment.** The public Kaspa Testnet-14 (TN14) load run on 2026-12-27 stays in this repository as the record of that run. This repository, [`STP-KAS/tn-security-advisories`](https://github.com/STP-KAS/tn-security-advisories), is public. All testing is **testnet only, never mainnet**. tKAS has no value.
+> **We keep testing closed, in a closed environment. We have never tested these advisories on TN14.** This repository, [`STP-KAS/tn-security-advisories`](https://github.com/STP-KAS/tn-security-advisories), is public. All testing is **testnet only, never mainnet**. tKAS has no value.
 >
 > One related upstream event, stated precisely: public PR [kaspanet/rusty-kaspa#1233](https://github.com/kaspanet/rusty-kaspa/pull/1233) was approved with an empty review body and merged into `tn14` on 2026-12-27 13:15:12 Brussels. That is not a reply on `GHSA-c8wc-jm6v-x83p`, which remains `triage` with no patched version recorded.
 
@@ -50,7 +50,7 @@ Read again through the GitHub API at 16:01 Europe/Brussels on 28 December 2026. 
 
 Each `updated_at` is still the submission time. No patched version was present. Issue #1215 was still `open`, with 0 comments, and its `updated_at` was still 2026-12-25 12:15:14 UTC (13:15:14 Brussels). PR #1233 was still merged, merge commit `546fd3cd`, merged at 2026-12-27 12:15:12 UTC (13:15:12 Brussels).
 
-The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth advisory and did not re-test these four bug classes. The public high-TPS endurance log already records that its own scale run did not exercise them either. `cargo test -p kaspa-txscript --lib` on `tn14` at `546fd3cd` (177 passed, 0 failed, 3 ignored) is a source-tree result. The running binary on that day was still `kaspad 2.3.0-tn14.1`, which was not rebuilt from `546fd3cd`. That test run does not mark `GHSA-c8wc-jm6v-x83p` patched. The advisory object is still `triage`, with `published_at` null.
+The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth advisory and did not re-test these four bug classes. We have never tested these four advisories on TN14. The public high-TPS endurance log already records that its own scale run did not exercise them either. `cargo test -p kaspa-txscript --lib` on `tn14` at `546fd3cd` (177 passed, 0 failed, 3 ignored) is a source-tree result. The running binary on that day was still `kaspad 2.3.0-tn14.1`, which was not rebuilt from `546fd3cd`. That test run does not mark `GHSA-c8wc-jm6v-x83p` patched. The advisory object is still `triage`, with `published_at` null.
 
 ## Public cross-references
 
@@ -60,7 +60,7 @@ The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth a
 ## Closed-environment evidence
 
 - [Closed-environment and devnet evidence](devnet-evidence/README.md): local reports, dossiers, cross-audits and raw logs for the four advisories, issue #1215 and PR #1233, sanitized for this public repository.
-- [Scaled public TN14 testing log, 2026-12-27](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md): record of the closed 2026-12-27 public TN14 load run (baseline 78 tx/s, +14% to 90, +40% to 109, then the next +40% ramp), with anonymized peer health, the zero-overlap worker check, and live `kaspad` Evidence A inclusion checks. Further testing stays in the closed environment.
+- [Scaled public TN14 testing log, 2026-12-27](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md): separate load record. We have never tested these advisories on TN14. Further testing stays in the closed environment.
 
 ## Layout
 
@@ -68,7 +68,7 @@ The same day's closed-devnet pages in `STP-KAS/tn-master` did not open a fifth a
 - `advisories/GHSA-*.md` — one file per advisory with live fields, exact description, thread comments and cross-references
 - `advisories/raw/` — verbatim GitHub API JSON snapshots
 - [`devnet-evidence/`](devnet-evidence/README.md) — closed-environment, local devnet, real-`TestConsensus` and loopback `kaspad` reports, cross-audits and raw test logs behind the four advisories, issue #1215 and PR #1233
-- [`tn14-public-testing/`](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md) — record of the closed 2026-12-27 public TN14 load run
+- [`tn14-public-testing/`](tn14-public-testing/2026-12-27-scaled-tn14-public-testing.md) — separate load record. These advisories were never tested on TN14.
 
 ---
 [Disclaimer](DISCLAIMER.md)

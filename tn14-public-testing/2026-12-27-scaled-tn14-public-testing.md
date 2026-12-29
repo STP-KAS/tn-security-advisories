@@ -1,6 +1,6 @@
 # Scaled public TN14 testing log — 2026-12-27
 
-> **Status on 2026-12-29: this public TN14 run is closed. We keep further testing closed, in a closed environment.** The entries below are the record of the 2026-12-27 run.
+> **Status on 2026-12-29: we keep testing of these advisories closed, in a closed environment. We have never tested these advisories on TN14.** The entries below are a separate load record. They are not a test of the four advisories.
 >
 > **Status at 2026-12-27 18:45 Brussels (UTC+1), as written that evening: campaign still running, scheduled to end 2026-12-28 00:00 Brussels.** Later entries in this file record the ramp, the endurance run, and the wrap-up.
 
