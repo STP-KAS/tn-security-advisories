@@ -6,7 +6,7 @@ Compiled 2026-12-27 (Europe/Brussels, UTC+1) by TN10 ops, run with Grok Bot. All
 
 ## 29 December 2026
 
-- [Independent audit read and closed recheck](2026-12-29-independent-audit-and-closed-recheck.md). The four advisory objects were still `triage`. On `546fd3cd`, in-process tests still hit the byte-cap assert, still accepted both RBF ghost shapes, and a 100-pair `TestConsensus` run still produced 200 ready-pool ghosts. A later scale pass on the same commit used 1000 fillers, 250 self-RBF ghosts, and 1000 orphan pairs (397 ready-pool ghosts once the 500-orphan cap was full). A release bench of commit `e14645cb` measured the uncached `OpSigHash` path in the 1.8–2.0 s class for the large-script workloads. The public node was not used.
+- [Independent audit read and closed recheck](2026-12-29-independent-audit-and-closed-recheck.md). The four advisory objects were still `triage`. On `546fd3cd`, in-process tests still hit the byte-cap assert, still accepted both RBF ghost shapes, and a 100-pair `TestConsensus` run still produced 200 ready-pool ghosts. A later scale pass on the same commit used 1000 fillers, 250 self-RBF ghosts, and 1000 orphan pairs (397 ready-pool ghosts once the 500-orphan cap was full). A release bench of commit `e14645cb` measured the uncached `OpSigHash` path in the 1.8–2.0 s class for the large-script workloads. A later loopback `kaspad` at `--ram-scale=0.1` filled the 100 MB byte cap and stayed up. Orphan-then-parent submit did not leave dual membership. Both RBF ghost shapes were accepted and the process did not exit. The public node was not used.
 
 ## What was already in this repository
 

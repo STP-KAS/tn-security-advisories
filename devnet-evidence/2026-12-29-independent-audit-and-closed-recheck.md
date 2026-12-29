@@ -118,6 +118,16 @@ Commit `e14645cb`. `OpSigHash` on that commit calls `calc_schnorr_signature_hash
 
 On this host the large-script workloads take about 1.8 s, and the densest single transaction takes about 2.0 s. `block_max_calls` takes about 333 ms. TN14's target interval is 100 ms. The cached tip, measured earlier on the same host with the same harness, is in the tens of milliseconds for these workloads. The tag build is the 1.5 s class. The tip cache removes that class and does not change the 32-unit price. The advisory is still not marked patched.
 
+## Closed kaspad process
+
+Same day, after the in-library scale pass. One extra `kaspad` process, built from `546fd3cd`, on loopback only: `--devnet --ram-scale=0.1 --nodnsseed --disable-upnp --outpeers=0`, with a fresh data directory. `--ram-scale=0.1` puts the mempool byte cap at 100,000,000. This binary exits the process if any thread panics. The public TN14 node was not a peer and was not restarted. These advisories were not tested on TN14.
+
+- **GHSA-hgp8.** A child submitted while its parent was unknown entered the orphan pool only. Submitting the parent then left the child in the transaction pool only. The orphan copy was gone. Submitting the child again was rejected as already in the mempool. The pool was filled until another equal-feerate transaction was rejected because the mempool was full of higher-priority transactions. A higher-feerate transaction was accepted after that. The process was still running, and the log has no panic line. The in-library assert was not reached by this submit order.
+- **GHSA-f7g8.** A self-replacement and an ancestor replacement were both accepted. In each case the replaced transaction was gone and the replacement was in the ready pool. Block template requests still returned a template. The process did not exit. The log recorded no template error at info level.
+- **GHSA-gfj4 and GHSA-c8wc.** This process run did not repeat those two classes. The `546fd3cd` binary includes the sighash cache, so it is not an uncached measurement.
+
+The in-library results above still stand. This process run narrows the live claim: on this closed node, filling the byte cap and accepting both RBF ghost shapes did not stop the process. None of the four advisories is marked patched.
+
 ## What was not done
 
 - No comment and no new post on PR #1150, PR #1233, issue #1215, issue #1212, or any of the four private advisories.
